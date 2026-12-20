@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samet Öztürk — Elektronik ve Haberleşme Mühendisi</title>
+  <meta name="description" content="Samet Öztürk — Elektronik ve Haberleşme Mühendisi. 4G/5G/6G kablosuz haberleşme, SDR, sinyal işleme, RF/anten ve gömülü sistemler portföyü.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Samet Öztürk — Elektronik ve Haberleşme Mühendisi">
+  <meta property="og:description" content="Kablosuz haberleşme, SDR, sinyal işleme, RF/anten ve gömülü sistemler mühendislik portföyü.">
+  <meta property="og:url" content="https://ozturk-samet.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Samet Öztürk — Elektronik ve Haberleşme Mühendisi">
+  <meta name="twitter:description" content="Elektronik ve Haberleşme Mühendisliği portföyü ve etkileşimli Signal Lab.">
+  <link rel="canonical" href="https://ozturk-samet.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070b14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='9' fill='none' stroke='%2300E5A8' stroke-width='2.5'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%2300E5A8' font-family='monospace' font-size='26' font-weight='700'%3ESO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Samet Öztürk",
+    "jobTitle": "Elektronik ve Haberleşme Mühendisi",
+    "url": "https://ozturk-samet.github.io/",
+    "email": "mailto:sametozturk@yahoo.com",
+    "sameAs": [
+      "https://github.com/ozturk-samet",
+      "https://www.linkedin.com/in/ozturksamet/",
+      "https://medium.com/@sametozturk_3648"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0d1424;
+      --bg-card: #10192d;
+      --bg-scope: #050a10;
+      --text: #e6edf7;
+      --text-muted: #93a4bd;
+      --border: #1e2d47;
+      --accent: #00e5a8;
+      --accent-dim: rgba(0, 229, 168, 0.14);
+      --accent-glow: rgba(0, 229, 168, 0.32);
+      --amber: #ffb000;
+      --amber-dim: rgba(255, 176, 0, 0.15);
+      --grid-line: rgba(0, 229, 168, 0.05);
+      --pcb-stroke: rgba(0, 229, 168, 0.08);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 10px;
+      --nav-h: 64px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fa;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-scope: #071019;
+      --text: #0f1b2e;
+      --text-muted: #465772;
+      --border: #d5dfec;
+      --accent: #007a5a;
+      --accent-dim: rgba(0, 122, 90, 0.1);
+      --accent-glow: rgba(0, 122, 90, 0.22);
+      --amber: #b86e00;
+      --amber-dim: rgba(184, 110, 0, 0.12);
+      --grid-line: rgba(15, 27, 46, 0.045);
+      --pcb-stroke: rgba(0, 122, 90, 0.09);
+      --shadow: 0 8px 24px rgba(15, 27, 46, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 9999;
+      background: var(--accent);
+      color: #041014;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 14px; }
+
+    /* PCB Background & Parallax */
+    .pcb-bg {
+      position: fixed;
+      inset: -40px;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      will-change: transform;
+    }
+    .pcb-bg svg { width: 100%; height: 100%; opacity: 0.9; }
+
+    /* Scroll Signal Strength Bar */
+    .signal-bar-wrap {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 1200;
+      pointer-events: none;
+    }
+    .signal-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--amber));
+      box-shadow: 0 0 10px var(--accent-glow);
+      transition: width 0.08s linear;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+    }
+    .brand-text { font-size: 0.88rem; display: none; }
+    @media (min-width: 1120px) { .brand-text { display: inline; } }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    @media (min-width: 960px) { .nav-links { display: flex; } }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .hamburger { display: inline-flex; }
+    @media (min-width: 960px) { .hamburger { display: none; } }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px 20px;
+      z-index: 999;
+      box-shadow: var(--shadow);
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu ul {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .mobile-menu a {
+      display: block;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .mobile-menu a.active, .mobile-menu a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* Main Container & Sections */
+    main { max-width: 1260px; margin: 0 auto; padding: 24px 20px 64px; }
+    section { padding: 44px 0; scroll-margin-top: calc(var(--nav-h) + 12px); }
+    section[hidden] { display: none !important; }
+    .section-divider {
+      width: 100%;
+      height: 28px;
+      margin: 8px 0;
+      display: block;
+      color: var(--border);
+    }
+    .section-divider[hidden] { display: none !important; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      margin-bottom: 4px;
+      display: block;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-mono); margin: 0; line-height: 1.25; }
+    h2 { font-size: clamp(1.4rem, 2.5vw, 1.95rem); }
+
+    /* Solder-pad Cards */
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card::before, .card::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .card::before { top: 8px; right: 8px; }
+    .card::after { bottom: 8px; left: 8px; }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-dim), var(--shadow);
+    }
+    .card:hover::before, .card:hover::after {
+      border-color: var(--amber);
+      background: var(--amber);
+    }
+
+    /* Institution / Organization Logo Badge */
+    .org-card-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .org-logo-box {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 5px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .org-logo-box.is-fallback {
+      background: var(--accent-dim);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+    .org-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .org-logo-fallback {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+    }
+
+    /* Buttons & Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #041014; }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 6px 11px; font-size: 0.75rem; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    .chip-amber {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+    }
+
+    /* HERO + SIGNAL LAB */
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    @media (min-width: 980px) { .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 36px; } }
+    .hero-top { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+    .portrait-frame {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      border: 2px solid var(--accent);
+      background: var(--bg-scope);
+      padding: 4px;
+      box-shadow: 0 0 20px var(--accent-dim);
+      overflow: hidden;
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 13px;
+      display: block;
+    }
+    .portrait-frame::after {
+      content: "CH1";
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: #00e5a8;
+      opacity: 0.85;
+      text-shadow: 0 1px 3px #000;
+    }
+    .hero-name-wrap { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hero-name { font-size: clamp(1.85rem, 4vw, 2.9rem); font-weight: 700; letter-spacing: -0.02em; cursor: default; }
+    .morse-led {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .morse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: background 0.05s, box-shadow 0.05s; }
+    .morse-dot.lit { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+    .typewriter-row { font-family: var(--font-mono); font-size: 0.98rem; color: var(--accent); min-height: 1.7em; margin: 6px 0 12px; }
+    .cursor { display: inline-block; width: 8px; height: 1.05em; background: var(--amber); vertical-align: -2px; margin-left: 3px; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-slogan { font-size: 1.02rem; color: var(--text-muted); margin: 0 0 16px; max-width: 56ch; }
+    .focus-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .social-link svg { width: 18px; height: 18px; }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .live-led {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #00e5a8;
+      box-shadow: 0 0 8px #00e5a8;
+      display: inline-block;
+      margin-right: 6px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+    /* Signal Lab Oscilloscope Panel */
+    .signal-lab {
+      background: var(--bg-scope);
+      color: #d9f7ef;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #09131f;
+      border-bottom: 1px solid #182b44;
+    }
+    .lab-title { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #00e5a8; display: flex; align-items: center; gap: 8px; }
+    .lab-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .lab-tab {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #1e3554;
+      background: transparent;
+      color: #8aa3bf;
+      cursor: pointer;
+    }
+    .lab-tab.active, .lab-tab:hover { background: rgba(0, 229, 168, 0.14); border-color: #00e5a8; color: #00e5a8; }
+    .lab-screen-wrap { position: relative; width: 100%; height: 290px; background: radial-gradient(circle at 50% 45%, #0a1924 0%, #050b12 100%); }
+    .lab-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+    .lab-caption {
+      position: absolute;
+      left: 10px; bottom: 8px; right: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: #93b4c8;
+      background: rgba(5, 11, 18, 0.78);
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(0, 229, 168, 0.18);
+      pointer-events: none;
+    }
+    .lab-controls { padding: 12px 14px; background: #08101b; border-top: 1px solid #182b44; display: grid; gap: 10px; }
+    .ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .mod-btn { font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 9px; border-radius: 5px; border: 1px solid #203754; background: #0d1a2b; color: #9bb4ce; cursor: pointer; }
+    .mod-btn.active { background: rgba(255, 176, 0, 0.18); border-color: #ffb000; color: #ffb000; }
+    .slider-group { flex: 1 1 135px; display: flex; flex-direction: column; gap: 3px; font-family: var(--font-mono); font-size: 0.7rem; color: #9ab3c9; }
+    .slider-group label { display: flex; justify-content: space-between; }
+    .slider-group output { color: #00e5a8; }
+    .slider-group input[type="range"] { width: 100%; accent-color: #00e5a8; cursor: pointer; }
+    .lab-readout { display: flex; flex-wrap: wrap; gap: 12px; font-family: var(--font-mono); font-size: 0.74rem; padding-top: 6px; border-top: 1px dashed #1c314d; color: #c8e7df; }
+    .lab-readout strong { color: #ffb000; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 820px) { .about-grid { grid-template-columns: 1.25fr 1fr; } }
+    .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .fact-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--amber); text-transform: uppercase; margin-bottom: 4px; }
+    .counters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .counter-box { text-align: center; padding: 14px 10px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-card); }
+    .counter-val { font-family: var(--font-mono); font-size: 1.65rem; font-weight: 700; color: var(--accent); display: block; }
+    .counter-lbl { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* Filters & Grids */
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+    .input-ctrl {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+    .schematic-box {
+      width: 100%;
+      height: 140px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-scope);
+      margin-bottom: 14px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .schematic-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-title { font-size: 1.02rem; margin-bottom: 8px; }
+    .card-desc { font-size: 0.89rem; color: var(--text-muted); margin: 0 0 12px; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+
+    /* Publications */
+    .pub-list { display: grid; gap: 14px; }
+    .pub-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin: 6px 0 10px; }
+    .pub-authors { font-size: 0.88rem; margin: 4px 0; }
+    .pub-authors strong { color: var(--accent); }
+
+    /* Timeline (News & CV) */
+    .timeline { position: relative; padding-left: 22px; display: grid; gap: 16px; }
+    .timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+    .timeline-item { position: relative; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -21px; top: 22px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent-dim);
+    }
+
+    /* CV & Radar */
+    .cv-layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    @media (min-width: 920px) { .cv-layout { grid-template-columns: 1.25fr 0.95fr; } }
+    .radar-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .radar-svg { width: 100%; max-width: 320px; height: auto; }
+
+    /* Videos */
+    .video-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #091525, #0f2538);
+      margin-bottom: 12px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .play-badge { width: 48px; height: 48px; border-radius: 50%; background: rgba(0, 229, 168, 0.2); border: 1.5px solid #00e5a8; display: grid; place-items: center; color: #00e5a8; }
+    .vid-dur { position: absolute; right: 8px; bottom: 8px; font-family: var(--font-mono); font-size: 0.72rem; background: rgba(5, 10, 16, 0.85); color: #e6edf7; padding: 2px 7px; border-radius: 4px; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 820px) { .contact-grid { grid-template-columns: 1fr 1.1fr; } }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .form-field label { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
+    .form-field input, .form-field textarea {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 26px 20px; background: var(--bg-elev); }
+    .footer-inner { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+    .footer-inner a { color: var(--accent); text-decoration: none; }
+
+    /* Modals & Command Palette */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 2000; background: rgba(4, 8, 16, 0.75); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog { width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; background: var(--bg-elev); border: 1px solid var(--accent); border-radius: 12px; padding: 22px; box-shadow: var(--shadow); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .code-box { font-family: var(--font-mono); font-size: 0.78rem; background: var(--bg-scope); color: #00e5a8; padding: 14px; border-radius: 8px; border: 1px solid var(--border); overflow-x: auto; white-space: pre-wrap; }
+
+    .cmd-list { list-style: none; margin: 12px 0 0; padding: 0; max-height: 300px; overflow-y: auto; display: grid; gap: 4px; }
+    .cmd-item { width: 100%; text-align: left; font-family: var(--font-mono); font-size: 0.82rem; padding: 9px 12px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; }
+    .cmd-item.selected, .cmd-item:hover { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+    /* Toast */
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 3000; font-family: var(--font-mono); font-size: 0.8rem; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: #041014; font-weight: 700; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Easter Egg Overlay */
+    .egg-overlay { position: fixed; inset: 0; z-index: 4000; background: rgba(4, 9, 15, 0.94); display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; font-family: var(--font-mono); color: #00e5a8; }
+    .egg-overlay.open { display: flex; }
+    .egg-ascii { font-size: clamp(0.7rem, 2vw, 0.95rem); line-height: 1.35; white-space: pre; color: #00e5a8; margin-bottom: 14px; }
+    .egg-73 { font-size: 2.2rem; color: #ffb000; font-weight: 700; letter-spacing: 0.1em; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+
+    @media print {
+      .site-header, .pcb-bg, .signal-bar-wrap, .signal-lab, #videos, #contact, .hero-cta, .social-row, .filter-bar, .btn, footer, .mobile-menu { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card { border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
+      .card::before, .card::after { display: none; }
+      main { max-width: 100%; padding: 0; }
+      section { padding: 14px 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" id="skip-link">İçeriğe atla</a>
+
+  <div class="signal-bar-wrap" aria-hidden="true"><div class="signal-bar" id="signal-bar"></div></div>
+
+  <div class="pcb-bg" id="pcb-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <g stroke="var(--pcb-stroke)" stroke-width="1.4">
+        <path d="M0 140 H220 L270 190 H540 L590 140 H910"/>
+        <path d="M1440 240 H1120 L1060 300 H760"/>
+        <path d="M120 820 V610 L180 550 H430 L490 610 V820"/>
+        <path d="M1320 860 V640 L1240 560 H980"/>
+        <circle cx="220" cy="140" r="4"/><circle cx="590" cy="140" r="4"/>
+        <circle cx="910" cy="140" r="4"/><circle cx="760" cy="300" r="4"/>
+        <circle cx="430" cy="550" r="4"/><circle cx="980" cy="560" r="4"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <button type="button" class="brand" id="brand-btn" aria-label="Samet Öztürk">
+        <span class="brand-mark">SO</span>
+        <span class="brand-text">SAMET ÖZTÜRK</span>
+      </button>
+
+      <nav aria-label="Ana gezinme">
+        <ul class="nav-links" id="nav-links"></ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="cmd-btn" aria-label="Komut Paleti">⌘/Ctrl+K</button>
+        <button type="button" class="icon-btn" id="lang-btn" aria-label="Dil Değiştir">EN</button>
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Tema Değiştir">◐</button>
+        <button type="button" class="icon-btn hamburger" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-label="Mobil Menü">
+    <ul id="mobile-nav-links"></ul>
+  </div>
+
+  <main id="main-content">
+    <!-- HERO + SIGNAL LAB -->
+    <section id="home" aria-labelledby="hero-name">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-top">
+            <div class="portrait-frame" id="portrait-frame" aria-label="Samet Öztürk"></div>
+            <div>
+              <div class="hero-name-wrap">
+                <h1 class="hero-name" id="hero-name" tabindex="0">Samet Öztürk</h1>
+                <span class="morse-led" title="Mors LED">
+                  <span class="morse-dot" id="morse-dot"></span>
+                  <span id="morse-label">MORSE</span>
+                </span>
+              </div>
+              <div class="typewriter-row"><span id="typewriter"></span><span class="cursor" aria-hidden="true"></span></div>
+            </div>
+          </div>
+
+          <p class="hero-slogan" id="hero-slogan"></p>
+          <div class="focus-tags" id="focus-tags"></div>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary" id="cta-projects">Projelerim</a>
+            <a href="files/Samet_Ozturk_CV.pdf" class="btn btn-secondary" id="cta-cv" target="_blank" rel="noopener">CV İndir (PDF)</a>
+          </div>
+
+          <div class="social-row" id="hero-socials"></div>
+
+          <div class="status-strip">
+            <span><span class="live-led" aria-hidden="true"></span><span id="status-text"></span></span>
+            <span>⏱ <span id="local-clock">--:--:--</span></span>
+          </div>
+        </div>
+
+        <!-- SIGNAL LAB -->
+        <div class="signal-lab" id="signal-lab" aria-label="Signal Lab">
+          <div class="lab-header">
+            <div class="lab-title"><span>◉</span> SIGNAL LAB · OSC-2026</div>
+            <div class="lab-tabs" role="tablist">
+              <button type="button" class="lab-tab active" role="tab" aria-selected="true" data-lab="mod" id="tab-mod"></button>
+              <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="spec" id="tab-spec"></button>
+              <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="ant" id="tab-ant"></button>
+            </div>
+          </div>
+
+          <div class="lab-screen-wrap">
+            <canvas class="lab-canvas" id="lab-canvas"></canvas>
+            <div class="lab-caption" id="lab-caption"></div>
+          </div>
+
+          <div class="lab-controls" id="lab-controls"></div>
+        </div>
+      </div>
+    </section>
+
+    <svg class="section-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 14 H420 L440 4 L460 24 L480 4 L500 24 L520 14 H1200" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="about-kicker">01 // PROFİL</span>
+          <h2 id="about-heading">Hakkımda</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="card">
+          <p id="about-bio" style="margin:0;"></p>
+          <div class="counters-grid" id="about-counters"></div>
+        </div>
+        <div class="facts-grid" id="about-facts"></div>
+      </div>
+    </section>
+
+    <svg class="section-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 14 H300 L318 14 Q330 2 342 14 T366 14 T390 14 H1200" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="projects-kicker">02 // DONANIM &amp; YAZILIM</span>
+          <h2 id="projects-heading">Projeler</h2>
+        </div>
+      </div>
+      <div class="filter-bar" id="project-filters" role="group" aria-label="Proje filtreleri"></div>
+      <div class="cards-grid" id="projects-grid"></div>
+    </section>
+
+    <svg class="section-divider" id="div-publications" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" hidden>
+      <path d="M0 14 H760 L780 6 H840 L860 14 H1200" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+
+    <!-- PUBLICATIONS (Şimdilik gizli; SITE.publications içine veri ekleyince otomatik açılır) -->
+    <section id="publications" aria-labelledby="pubs-heading" hidden>
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="pubs-kicker">03 // AKADEMİK</span>
+          <h2 id="pubs-heading">Yayınlar</h2>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" id="pub-toggle-all"></button>
+      </div>
+      <div class="filter-bar">
+        <input type="search" class="input-ctrl" id="pub-search" aria-label="Yayın ara">
+        <select class="input-ctrl" id="pub-year" aria-label="Yıl filtresi"></select>
+        <select class="input-ctrl" id="pub-type" aria-label="Tür filtresi"></select>
+      </div>
+      <div class="pub-list" id="pub-list"></div>
+    </section>
+
+    <svg class="section-divider" id="div-news" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" hidden>
+      <path d="M0 14 H200 L215 22 L230 6 L245 14 H1200" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+
+    <!-- NEWS (Şimdilik gizli; SITE.news içine veri ekleyince otomatik açılır) -->
+    <section id="news" aria-labelledby="news-heading" hidden>
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="news-kicker">04 // GÜNCEL</span>
+          <h2 id="news-heading">Haberler</h2>
+        </div>
+      </div>
+      <div class="timeline" id="news-timeline"></div>
+    </section>
+
+    <svg class="section-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 14 H560 L580 4 L600 24 L620 14 H1200" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+
+    <!-- CV -->
+    <section id="cv" aria-labelledby="cv-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="cv-kicker">03 // ÖZGEÇMİŞ</span>
+          <h2 id="cv-heading">CV</h2>
+        </div>
+        <a href="files/Samet_Ozturk_CV.pdf" class="btn btn-primary btn-sm" id="cv-download-btn" target="_blank" rel="noopener">CV'yi PDF olarak indir</a>
+      </div>
+
+      <div class="cv-layout">
+        <div>
+          <div class="filter-bar" id="cv-tabs" role="tablist"></div>
+          <div class="timeline" id="cv-content"></div>
+        </div>
+        <div class="card radar-wrap">
+          <h3 id="skills-heading" style="font-size:1rem;">Yetenekler</h3>
+          <svg class="radar-svg" id="radar-svg" viewBox="0 0 320 300" role="img" aria-label="Yetenek radar grafiği"></svg>
+          <div class="card-tags" id="tool-chips" style="justify-content:center;margin:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <svg class="section-divider" id="div-videos" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" hidden>
+      <path d="M0 14 H880 L900 22 L920 6 L940 14 H1200" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+
+    <!-- VIDEOS (Şimdilik gizli; SITE.videos içine veri ekleyince otomatik açılır) -->
+    <section id="videos" aria-labelledby="videos-heading" hidden>
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="videos-kicker">06 // MEDYA</span>
+          <h2 id="videos-heading">Videolar</h2>
+        </div>
+      </div>
+      <div class="cards-grid" id="videos-grid"></div>
+    </section>
+
+    <svg class="section-divider" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 14 H360 L380 4 L400 24 L420 14 H1200" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" id="contact-kicker">04 // BAĞLANTI</span>
+          <h2 id="contact-heading">İletişim</h2>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="card">
+          <p id="contact-invite" class="card-desc"></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" id="mailto-btn" href="mailto:sametozturk@yahoo.com">E-posta Gönder</a>
+            <button type="button" class="btn btn-secondary" id="copy-email-btn">E-postayı Kopyala</button>
+          </div>
+          <div class="social-row" id="contact-socials" style="margin-bottom:0;"></div>
+        </div>
+        <form class="card" id="contact-form">
+          <div class="form-field">
+            <label for="f-name" id="lbl-name">Ad Soyad</label>
+            <input id="f-name" name="name" type="text" required placeholder="Adınız Soyadınız">
+          </div>
+          <div class="form-field">
+            <label for="f-subject" id="lbl-subject">Konu</label>
+            <input id="f-subject" name="subject" type="text" required placeholder="Konu">
+          </div>
+          <div class="form-field">
+            <label for="f-msg" id="lbl-msg">Mesaj</label>
+            <textarea id="f-msg" name="message" rows="4" required placeholder="Mesajınız..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="form-submit">E-posta İstemcisinde Aç</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span id="footer-copy"></span>
+      <span id="footer-updated"></span>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <a href="#home" id="back-to-top">↑ Başa dön</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail / BibTeX Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Kapat">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="modal-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Komut Paleti">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="modal-head">
+        <h3 id="cmd-title" style="font-size:0.95rem;">Komut Paleti</h3>
+        <button type="button" class="icon-btn" id="cmd-close" aria-label="Kapat">ESC</button>
+      </div>
+      <input type="text" class="input-ctrl" id="cmd-input" style="width:100%;" placeholder="Ara..." autocomplete="off">
+      <ul class="cmd-list" id="cmd-list"></ul>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Easter Egg -->
+  <div class="egg-overlay" id="egg-overlay" role="dialog" aria-modal="true" aria-label="73">
+    <pre class="egg-ascii" id="egg-ascii"></pre>
+    <div class="egg-73">73! DE SO</div>
+    <p id="egg-msg" style="color:#9ab3c9;max-width:44ch;"></p>
+    <button type="button" class="btn btn-primary btn-sm" id="egg-close" style="margin-top:12px;">Kapat / Close</button>
+  </div>
+
+  <script>
+    /* =========================================================================
+       TEK MERKEZİ İÇERİK NESNESİ (SITE)
+       Görselleri images/ klasörüne yüklediğinizde otomatik görünür;
+       henüz yüklenmemiş görseller için şık yedek monogram/SVG gösterilir.
+       ========================================================================= */
+    const SITE = {
+      person: {
+        name: "Samet Öztürk",
+        email: "sametozturk@yahoo.com",
+        avatar: "images/profile.jpg",
+        cvPdf: "files/Samet_Ozturk_CV.pdf",
+        lastUpdated: "20.12.2026",
+        title: {
+          tr: "Elektronik ve Haberleşme Mühendisi",
+          en: "Electronics and Communication Engineer"
+        },
+        rotatingTitles: {
+          tr: [
+            "Elektronik ve Haberleşme Mühendisi",
+            "4G / 5G NR / 6G Sistem Simülasyonu",
+            "SDR & Fiziksel Katman Haberleşme",
+            "Sensör Füzyonu & Gömülü Sistemler"
+          ],
+          en: [
+            "Electronics and Communication Engineer",
+            "4G / 5G NR / 6G System Simulation",
+            "SDR & Physical Layer Communications",
+            "Sensor Fusion & Embedded Systems"
+          ]
+        },
+        slogan: {
+          tr: "Kablosuz haberleşme, sinyal işleme ve RF donanım tasarımında teoriyi doğrulanabilir mühendislik sistemlerine dönüştürüyorum.",
+          en: "Turning theory into verifiable engineering systems across wireless communications, signal processing, and RF hardware design."
+        },
+        status: {
+          tr: "Ar-Ge & Mühendislik fırsatlarına açık · İstanbul",
+          en: "Open to R&D & Engineering roles · Istanbul"
+        },
+        focusAreas: {
+          tr: ["Kablosuz Haberleşme (4G/5G/6G)", "Sayısal Sinyal İşleme (DSP)", "SDR", "RF & Anten Tasarımı", "Gömülü Sistemler", "PCB Tasarımı"],
+          en: ["Wireless Communications (4G/5G/6G)", "Digital Signal Processing (DSP)", "SDR", "RF & Antenna Design", "Embedded Systems", "PCB Design"]
+        },
+        socials: [
+          { id: "email", label: "E-posta", href: "mailto:sametozturk@yahoo.com" },
+          { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/ozturksamet/" },
+          { id: "github", label: "GitHub", href: "https://github.com/ozturk-samet" },
+          { id: "medium", label: "Medium", href: "https://medium.com/@sametozturk_3648" }
+        ]
+      },
+      about: {
+        bio: {
+          tr: "Karadeniz Teknik Üniversitesi Elektronik ve Haberleşme Mühendisliği mezunuyum. ULAK Haberleşme'deki 4G/5G/6G Ar-Ge stajımın yanı sıra Borusan Boru ve Design Grup Elektrik bünyesindeki saha ve otomasyon deneyimlerimle teorik bilgiyi uygulamalı mühendislikle birleştirdim. MATLAB/Simulink, C/C++, Python ve Altium Designer kullanarak kablosuz haberleşme, sinyal işleme, SDR ve RF/PCB tasarımı alanlarında verimli ve doğrulanabilir sistemler geliştiriyorum.",
+          en: "I am an Electronics and Communication Engineering graduate from Karadeniz Technical University. Combining my 4G/5G/6G R&D internship at ULAK Communications with industrial automation and field engineering experience at Borusan Boru and Design Grup Elektrik, I bridge theoretical principles with practical hardware and software systems. Using MATLAB/Simulink, C/C++, Python, and Altium Designer, I build efficient, verifiable solutions across wireless communications, signal processing, SDR, and RF/PCB design."
+        },
+        facts: [
+          { label: { tr: "Eğitim", en: "Education" }, value: { tr: "Karadeniz Teknik Üniversitesi, Elektronik ve Haberleşme Müh.", en: "Karadeniz Technical University, Electronics & Comm. Eng." } },
+          { label: { tr: "Odak Alanı", en: "Focus Area" }, value: { tr: "4G/5G/6G, SDR, RF/Anten & Sinyal İşleme", en: "4G/5G/6G, SDR, RF/Antennas & Signal Processing" } },
+          { label: { tr: "Konum", en: "Location" }, value: { tr: "İstanbul, Türkiye", en: "Istanbul, Turkey" } },
+          { label: { tr: "İlgi Alanları", en: "Interests" }, value: { tr: "SDR, PCB Tasarımı, Sensör Füzyonu & Analog Fotoğrafçılık", en: "SDR, PCB Design, Sensor Fusion & Analog Photography" } }
+        ],
+        counters: [
+          { value: 9, suffix: "+", label: { tr: "Mühendislik Projesi", en: "Engineering Projects" } },
+          { value: 3, suffix: "", label: { tr: "Ulusal / Akademik Ödül", en: "National & Academic Awards" } },
+          { value: 5, suffix: "", label: { tr: "Teknik Sertifika", en: "Technical Certifications" } }
+        ]
+      },
+      projects: [
+        {
+          id: "p1",
+          category: "RF",
+          image: "images/projects/teknofest-uydu.jpg",
+          title: { tr: "TEKNOFEST 2025 — Güvenli Uydu Haberleşmesi (1.lik Ödülü)", en: "TEKNOFEST 2025 — Secure Satellite Communication (1st Place)" },
+          short: { tr: "37 takım arasından 1. olan PUSAT takımı (ID: 745835) ile uydu ve yer istasyonu arasında uçtan uca güvenli haberleşme mimarisi.", en: "1st Place among 37 teams (Team PUSAT, ID: 745835): end-to-end secure satellite-to-ground communication architecture." },
+          details: { tr: "Haberleşme uydularına yönelik bağlantı (Link) ve erişim sistemleri için siber güvenlik ve haberleşme önlemleri geliştirildi. Veri şifreleme, erişim kontrolü, IDS/IPS tabanlı tespit-sınıflandırma (Random Forest) ve bağlantı güvenliği stratejileriyle 37 yetkin takım arasından Türkiye 1.liği kazanıldı.", en: "Developed cybersecurity and link-layer communication measures for satellite access and transmission systems. Proposed data encryption, access control, IDS/IPS detection and classification (Random Forest), and link security protocols, winning 1st Place among 37 teams." },
+          tech: ["Uydu Haberleşmesi", "RF", "IDS/IPS", "Random Forest", "Kriptografi"],
+          links: { github: "", demo: "#signal-lab", report: "" }
+        },
+        {
+          id: "p2",
+          category: "RF",
+          image: "images/projects/teknofest-sdr.jpg",
+          title: { tr: "TEKNOFEST 2025 — SDR Tabanlı Kablosuz Haberleşme (4.lük Finalist)", en: "TEKNOFEST 2025 — SDR-Based Wireless Communication (4th Place Finalist)" },
+          short: { tr: "D354 KOCATEPE takımı (ID: 579619) ile 15m mesafede SDR tabanlı video mesaj iletimi ve %25 termal azaltım sağlayan özgün kasa.", en: "Team D354 KOCATEPE (ID: 579619): 15m SDR video transmission prototype with custom enclosure reducing heating by 25%." },
+          details: { tr: "Yazılım Tanımlı Radyo (SDR) cihazları ve MATLAB/Simulink kullanılarak 15 metre mesafede video mesaj iletimi prototipi geliştirildi. Bağlantı senkronizasyonu, jammer direnci ve modülasyon stratejileri optimize edildi; yoğun kullanımda ısınmayı %25 azaltan hava akışı optimize edilmiş özgün muhafaza tasarlandı.", en: "Developed an SDR and MATLAB/Simulink prototype for 15-meter video message transmission. Optimized modulation strategies, link synchronization, and jammer resistance, and designed an airflow-optimized enclosure that reduced SDR thermal heating by 25%." },
+          tech: ["SDR", "MATLAB/Simulink", "RF", "Anti-Jamming", "Spektrum Analizi"],
+          links: { github: "", demo: "#signal-lab", report: "" }
+        },
+        {
+          id: "p3",
+          category: "Gömülü",
+          image: "images/projects/kalman-radar.jpg",
+          title: { tr: "Kalman Filtresi Tabanlı Gerçek Zamanlı Hedef Takip Sistemi (KTÜ 1.lik)", en: "Kalman Filter-Based Real-Time Target Tracking System (KTU 1st Prize)" },
+          short: { tr: "Mikrodalga radar ve ultrasonik sensör verilerini Kalman filtresiyle birleştiren, 2D görselleştirmeli lisans bitirme tezi.", en: "B.Sc. graduation thesis fusing microwave radar and ultrasonic sensor data with a Kalman filter and 2D visualization." },
+          details: { tr: "Karadeniz Teknik Üniversitesi Mezuniyet Projeleri Yarışması'nda Birincilik Ödülü kazandı. Mikrodalga radar ve ultrasonik sensör verileri Kalman filtresi ve sensör füzyon algoritmalarıyla birleştirilerek ölçüm güvenilirliği artırıldı; hız ve mesafe verileri gerçek zamanlı 2D ortamda görselleştirildi.", en: "Won First Prize in the Karadeniz Technical University Graduation Projects Competition. Combined microwave radar and ultrasonic sensor measurements using Kalman filtering and sensor fusion to maximize accuracy, visualizing speed and distance in real time in 2D." },
+          tech: ["Kalman Filter", "Sensör Füzyonu", "MATLAB", "Gömülü", "Radar"],
+          links: { github: "", demo: "", report: "" }
+        },
+        {
+          id: "p4",
+          category: "Anten",
+          image: "images/projects/patch-antenna.jpg",
+          title: { tr: "2.1 GHz Microstrip Patch Anten Tasarımı", en: "2.1 GHz Microstrip Patch Antenna Design" },
+          short: { tr: "2.1 GHz rezonans frekansında boyutlandırma, S-parametre optimizasyonu ve FR-4 Epoksi prototip üretimi.", en: "Sizing, S-parameter optimization, and testable FR-4 Epoxy prototyping of a 2.1 GHz microstrip patch antenna." },
+          details: { tr: "2.1 GHz frekansında çalışan mikroşerit yama (patch) antenin analitik boyutlandırması ve S-parametre optimizasyonu tamamlandı. FR-4 Epoksi altlık malzemesi kullanılarak test edilebilir fiziksel prototip oluşturuldu.", en: "Completed analytical sizing and S-parameter optimization of a microstrip patch antenna operating at 2.1 GHz, and fabricated a testable physical prototype on FR-4 Epoxy substrate." },
+          tech: ["Anten", "RF", "S-Parametreleri", "FR-4 Epoksi"],
+          links: { github: "", demo: "#signal-lab", report: "" }
+        },
+        {
+          id: "p5",
+          category: "RF",
+          image: "images/projects/buck-converter.jpg",
+          title: { tr: "MOSFET Tabanlı DC-DC Buck Converter & PCB Tasarımı", en: "MOSFET-Based DC-DC Buck Converter & PCB Layout" },
+          short: { tr: "Altium Designer ile şematik, güç katı, geri besleme döngüsü, PCB yerleşimi ve Gerber çıktı üretimi.", en: "Schematic, power stage, feedback loop, PCB layout, and Gerber generation in Altium Designer." },
+          details: { tr: "Altium Designer kullanılarak MOSFET tabanlı bir DC-DC düşürücü (Buck) güç dönüştürücü tasarlandı. Şematik tasarım, güç katı bileşenleri, geri besleme (feedback) döngüsü ve PCB yerleşimi optimize edilerek üretime hazır Gerber dosyaları elde edildi.", en: "Designed a MOSFET-based DC-DC Buck converter in Altium Designer, optimizing schematic capture, power stage, feedback loops, and PCB layout to generate production-ready Gerber files." },
+          tech: ["Altium Designer", "PCB", "Güç Elektroniği", "MOSFET", "Gerber"],
+          links: { github: "", demo: "", report: "" }
+        },
+        {
+          id: "p6",
+          category: "RF",
+          image: "images/projects/fm-transmitter.jpg",
+          title: { tr: "107.9 MHz Transistörlü Analog FM Verici", en: "107.9 MHz Transistorized Analog FM Transmitter" },
+          short: { tr: "LC rezonans devresi ve elektret mikrofon ile 107.9 MHz analog FM verici prototipi.", en: "Analog FM transmitter prototype resonating at 107.9 MHz using an LC circuit and electret microphone." },
+          details: { tr: "LC devresiyle rezonans frekansı 107.9 MHz olan analog FM verici tasarlandı; merkez frekans stabilitesi sağlanarak fiziksel prototip üretilip test edildi. Elektret mikrofondan alınan ses sinyali baz devresine analog olarak iletilip antene aktarıldı.", en: "Designed and tested a 107.9 MHz analog FM transmitter prototype using an LC resonant circuit with center frequency stability, modulating audio from an electret microphone directly to the antenna." },
+          tech: ["RF", "Analog Devreler", "LC Rezonans", "FM Modülasyon"],
+          links: { github: "", demo: "#signal-lab", report: "" }
+        },
+        {
+          id: "p7",
+          category: "Yazılım",
+          image: "images/projects/matlab-img.jpg",
+          title: { tr: "MATLAB Ortamında 36 Görüntü İşleme Tekniği Analizi", en: "36 Image Processing Techniques in MATLAB" },
+          short: { tr: "Gürültü giderme, kenar algılama, histogram eşitleme, K-Ortalamalar ve Otsu bölütleme uygulamaları.", en: "Systematic analysis of 36 techniques including noise reduction, edge detection, histogram equalization, K-means, and Otsu." },
+          details: { tr: "MATLAB ortamında yüklü bir görsel üzerinde 36 farklı görüntü işleme tekniği (Laplacian, morfolojik açma/kapama/iskelet, K-Ortalamalar, Otsu adaptif eşikleme vb.) uygulanarak her çıktı sistematik parametrelerle analiz edildi.", en: "Applied 36 digital image processing techniques (Laplacian filtering, morphological operations, K-means clustering, Otsu adaptive thresholding, etc.) on a reference image in MATLAB and systematically analyzed each output." },
+          tech: ["MATLAB", "Yazılım", "Görüntü İşleme", "DSP"],
+          links: { github: "", demo: "", report: "" }
+        },
+        {
+          id: "p8",
+          category: "Gömülü",
+          image: "images/projects/solar-tracker.jpg",
+          title: { tr: "Arduino Kontrollü Akıllı Solar Tracker Sistemi", en: "Arduino-Controlled Solar Tracker System" },
+          short: { tr: "İstanbul Üniversitesi önlisans mezuniyet projesi: LDR, servo motor, geri dönüşümlü ahşap ve batarya destekli güneş takip sistemi.", en: "Istanbul University associate graduation project: LDR & servo sun-tracking system with recycled wood frame and battery backup." },
+          details: { tr: "Güneş panellerinin verimliliğini artırmak amacıyla Arduino kontrollü, güneşe göre konumlanan hareket sistemi geliştirildi. Taşıyıcı bileşenlerde geri dönüşümlü ahşap malzeme kullanıldı; batarya destekli sistem gün boyu aktif takip ve telefon şarj desteği sundu.", en: "Developed an Arduino-controlled sun-tracking platform using recycled wood materials to boost solar panel efficiency, delivering continuous daytime tracking and battery-backed phone charging." },
+          tech: ["Arduino", "Gömülü", "C/C++", "IoT", "Yenilenebilir Enerji"],
+          links: { github: "", demo: "", report: "" }
+        },
+        {
+          id: "p9",
+          category: "Gömülü",
+          image: "images/projects/sumo-robot.jpg",
+          title: { tr: "Otonom Sumo Robot Tasarımı", en: "Autonomous Sumo Robot Design" },
+          short: { tr: "Marmara Üniversitesi Mekatronik ve İnovasyon Günleri Sumo Robot kategorisi tasarım, mekanik ve strateji çalışması.", en: "Design, mechanical tuning, and strategy development for the Marmara University Mechatronics & Innovation Days Sumo Robot category." },
+          details: { tr: "Marmara Üniversitesi tarafından düzenlenen Mekatronik ve İnovasyon Günleri yarışmasında Sumo Robot kategorisinde yer alındı; gövde tasarımı, mekanik ağırlık dengesi ve rakip algılama strateji aşamalarında aktif rol alındı.", en: "Competed in the Sumo Robot category at Marmara University's Mechatronics and Innovation Days, taking an active role in mechanical configuration, sensor integration, and tactical strategy." },
+          tech: ["Gömülü", "Robotik", "C/C++", "Sensörler"],
+          links: { github: "", demo: "", report: "" }
+        }
+      ],
+      publications: [],
+      news: [],
+      cv: {
+        education: [
+          {
+            period: "Eki. 2020 – Oca. 2026",
+            logo: "images/logos/ktu.png",
+            logoFallback: "KTÜ",
+            title: {
+              tr: "Lisans — Elektronik ve Haberleşme Mühendisliği (AGNO: 2.79/4.00)",
+              en: "B.Sc. — Electronics and Communication Engineering (GPA: 2.79/4.00)"
+            },
+            org: "Karadeniz Teknik Üniversitesi — Of Teknoloji Fakültesi, Trabzon",
+            desc: {
+              tr: "Mezuniyet Tezi: Kalman Filtresi Tabanlı Hedef Takip Sistemi (Birincilik Ödülü). İlgili Dersler: Sayısal Haberleşme, Sayısal İşaret İşleme, Gömülü Sistemler, Mikroişlemciler, Antenler ve Propagasyon, Radar Sistemleri, Haberleşme Elektroniği.",
+              en: "Graduation Thesis: Kalman Filter-Based Target Tracking System (First Prize). Relevant Courses: Digital Communication, Digital Signal Processing, Embedded Systems, Microprocessors, Antennas and Propagation, Radar Systems, Communication Electronics."
+            }
+          },
+          {
+            period: "Eyl. 2017 – Haz. 2019",
+            logo: "images/logos/iu.png",
+            logoFallback: "İÜ",
+            title: {
+              tr: "Önlisans — Elektrik Programı (AGNO: 2.72/4.00)",
+              en: "Associate Degree — Electricity Program (GPA: 2.72/4.00)"
+            },
+            org: "İstanbul Üniversitesi — Teknik Bilimler MYO, İstanbul",
+            desc: {
+              tr: "Mezuniyet Projesi: Arduino Kontrollü Akıllı Solar Tracker Sistemi.",
+              en: "Graduation Project: Arduino-Controlled Smart Solar Tracker System."
+            }
+          },
+          {
+            period: "2017",
+            logo: "images/logos/haydar-akin.png",
+            logoFallback: "MTAL",
+            title: {
+              tr: "Anadolu Teknik Programı — Elektrik ve Elektronik Teknolojisi",
+              en: "Anatolian Technical Program — Electrical & Electronics Technology"
+            },
+            org: "Haydar Akın Mesleki ve Teknik Anadolu Lisesi, İstanbul",
+            desc: {
+              tr: "Endüstriyel Bakım Onarım Dalı.",
+              en: "Industrial Maintenance and Repair."
+            }
+          }
+        ],
+        experience: [
+          {
+            period: "Eyl. 2025 – Oca. 2026",
+            logo: "images/logos/ulak.png",
+            logoFallback: "ULAK",
+            title: {
+              tr: "AR-GE ve İnovasyon Stajyer Mühendisi",
+              en: "R&D and Innovation Intern Engineer"
+            },
+            org: "ULAK Haberleşme A.Ş., İstanbul",
+            desc: {
+              tr: "4G, 5G (NR) ve 6G teknolojileri üzerine literatür araştırması ve teknik analizler yürüttüm. 3GPP standardizasyon süreçlerini takip ederek %85+ doğruluk oranıyla sistem simülasyonları ve Ar-Ge raporları hazırladım.",
+              en: "Conducted literature research and technical analysis on 4G, 5G (NR), and 6G technologies. Followed 3GPP standardization outputs to run system simulations achieving 85%+ accuracy and prepared R&D reports."
+            }
+          },
+          {
+            period: "Ağu. 2023 – Eyl. 2023",
+            logo: "images/logos/borusan.png",
+            logoFallback: "BRSN",
+            title: {
+              tr: "Elektrik Bakım ve Onarım Stajyer Mühendisi",
+              en: "Electrical Maintenance and Repair Intern Engineer"
+            },
+            org: "Borusan Boru A.Ş., İstanbul (Halkalı Fabrikası)",
+            desc: {
+              tr: "Enerji yönetimi otomasyonu ve elektriksel arıza giderme operasyonlarında yer alarak üretim hattı duruş sürelerini (downtime) optimize ettim; PLC tabanlı otomasyon ve envanter kontrol projelerine katkı sağladım.",
+              en: "Supported energy management automation and electrical troubleshooting to optimize production line downtime; contributed to PLC-based automation and inventory control accuracy."
+            }
+          },
+          {
+            period: "Tem. 2022 – Ağu. 2022",
+            logo: "images/logos/design-grup.png",
+            logoFallback: "DG",
+            title: {
+              tr: "Saha ve Proje Stajyer Mühendisi",
+              en: "Field and Project Intern Engineer"
+            },
+            org: "Design Grup Elektrik Ltd. Şti., İstanbul (Teknopark İstanbul)",
+            desc: {
+              tr: "Teknopark İstanbul projesinde endüstriyel sistemlerin saha devreye alma ve teknik kurulum süreçlerini koordine ettim; teknik ofis ile saha arasındaki iletişimi yönettim.",
+              en: "Coordinated field commissioning and technical installation of industrial systems at Teknopark Istanbul, managing communication between the technical office and the field."
+            }
+          },
+          {
+            period: "2015 – 2018",
+            logo: "images/logos/arcelik.png",
+            logoFallback: "STAJ",
+            title: {
+              tr: "Stajyer Tekniker / Teknisyen",
+              en: "Technician Intern"
+            },
+            org: "Arçelik A.Ş. (2018) · Bahçelievler Belediyesi (2016) · Pronet Alarm Sistemleri (2015)",
+            desc: {
+              tr: "Kurulum, teknik servis, bakım ve arıza giderme süreçlerinde uygulamalı saha deneyimi.",
+              en: "Hands-on field experience in installation, technical servicing, maintenance, and fault troubleshooting."
+            }
+          }
+        ],
+        awards: [
+          {
+            period: "2026",
+            logo: "images/logos/ktu.png",
+            logoFallback: "KTÜ",
+            title: {
+              tr: "Birincilik Ödülü — Mezuniyet Projeleri Yarışması",
+              en: "First Prize — Graduation Projects Competition"
+            },
+            org: "Karadeniz Teknik Üniversitesi",
+            desc: {
+              tr: "Kalman Filtresi Tabanlı Gerçek Zamanlı Hedef Takip Sistemi projesi ile.",
+              en: "Awarded for the Kalman Filter-Based Real-Time Target Tracking System."
+            }
+          },
+          {
+            period: "2025",
+            logo: "images/logos/teknofest.png",
+            logoFallback: "T3",
+            title: {
+              tr: "Türkiye 1.liği — Güvenli Uydu Haberleşmesi Yarışması",
+              en: "1st Place — Secure Satellite Communication Competition"
+            },
+            org: "TEKNOFEST 2025 (T3 Vakfı)",
+            desc: {
+              tr: "37 yetkin takım arasından birincilik (Takım: PUSAT, ID: 745835).",
+              en: "First place among 37 teams (Team: PUSAT, ID: 745835)."
+            }
+          },
+          {
+            period: "2025",
+            logo: "images/logos/teknofest.png",
+            logoFallback: "T3",
+            title: {
+              tr: "Türkiye 4.lüğü (Finalist) — Kablosuz Haberleşme Yarışması",
+              en: "4th Place Finalist — Wireless Communication Competition"
+            },
+            org: "TEKNOFEST 2025 (T3 Vakfı)",
+            desc: {
+              tr: "SDR tabanlı kablosuz video iletim prototipi ve %25 termal azaltım sağlayan kasa tasarımı (Takım: D354 KOCATEPE, ID: 579619).",
+              en: "SDR wireless video transmission prototype and custom 25% thermal-reduction enclosure (Team: D354 KOCATEPE, ID: 579619)."
+            }
+          }
+        ],
+        certificates: [
+          {
+            period: "MathWorks",
+            logo: "images/logos/mathworks.png",
+            logoFallback: "MW",
+            title: { tr: "Wireless Communications Onramp", en: "Wireless Communications Onramp" },
+            org: "MathWorks",
+            desc: {
+              tr: "Kablosuz haberleşme temelleri ve MATLAB simülasyon uygulamaları.",
+              en: "Wireless communications fundamentals and MATLAB simulation workflows."
+            }
+          },
+          {
+            period: "MathWorks",
+            logo: "images/logos/mathworks.png",
+            logoFallback: "MW",
+            title: { tr: "Signal Processing Onramp", en: "Signal Processing Onramp" },
+            org: "MathWorks",
+            desc: {
+              tr: "Sayısal sinyal işleme, filtreleme ve spektral analiz.",
+              en: "Digital signal processing, filtering, and spectral analysis."
+            }
+          },
+          {
+            period: "OİB",
+            logo: "images/logos/oib.png",
+            logoFallback: "OİB",
+            title: { tr: "Otomotiv Yaz Kampı (Automotive Summer Camp)", en: "Automotive Summer Camp" },
+            org: "OİB (Uludağ Otomotiv Endüstrisi İhracatçıları Birliği)",
+            desc: {
+              tr: "Otomotiv teknolojileri ve mühendislik uygulamaları programı.",
+              en: "Automotive technologies and engineering program."
+            }
+          },
+          {
+            period: "Sertifika",
+            logo: "images/logos/sertifika.png",
+            logoFallback: "CERT",
+            title: { tr: "Liderlik Eğitimi & Yapay Zeka ve Büyük Veri", en: "Leadership Training & Artificial Intelligence and Big Data" },
+            org: "Sertifikalı Eğitim Programları",
+            desc: {
+              tr: "Liderlik, proje yönetimi ile yapay zeka ve büyük veri temelleri.",
+              en: "Leadership skills and fundamentals of AI and big data."
+            }
+          }
+        ],
+        radarSkills: [
+          { label: { tr: "Kablosuz / 5G", en: "Wireless / 5G" }, value: 80 },
+          { label: { tr: "Sinyal İşleme", en: "Signal Proc." }, value: 70 },
+          { label: { tr: "RF & Anten", en: "RF & Antennas" }, value: 60 },
+          { label: { tr: "PCB & Donanım", en: "PCB & Hardware" }, value: 65 },
+          { label: { tr: "Gömülü / FPGA", en: "Embedded / FPGA" }, value: 70 },
+          { label: { tr: "MATLAB / Kod", en: "MATLAB / Code" }, value: 80 }
+        ],
+        tools: ["MATLAB/Simulink", "Altium Designer", "C/C++", "Python", "SDR", "Vivado", "FPGA", "PCB Design", "DSP", "Proteus", "LaTeX"]
+      },
+      videos: []
+    };
+
+    const UI = {
+      tr: {
+        skip: "İçeriğe atla",
+        nav: [
+          { id: "home", label: "Ana Sayfa" },
+          { id: "signal-lab", label: "Signal Lab" },
+          { id: "about", label: "Hakkımda" },
+          { id: "projects", label: "Projeler" },
+          { id: "cv", label: "CV" },
+          { id: "contact", label: "İletişim" }
+        ],
+        ctaProjects: "Projelerim", ctaCv: "CV İndir (PDF)",
+        aboutH: "Hakkımda", projH: "Projeler / Donanım Vitrini", pubH: "Yayınlar",
+        newsH: "Haberler", cvH: "CV", skillsH: "Yetenek Radarı & Araçlar",
+        vidH: "Videolar", contactH: "İletişim",
+        all: "Tümü", details: "Ayrıntılar", copy: "Kopyala", copied: "Panoya kopyalandı!",
+        showAllPubs: "Tümünü göster", showSelPubs: "Yalnızca seçilileri göster",
+        searchPub: "Başlık, yazar veya anahtar kelime ara...", allYears: "Tüm Yıllar", allTypes: "Tüm Türler",
+        cvTabs: { education: "Eğitim", experience: "Deneyim", awards: "Ödüller", certificates: "Sertifikalar" },
+        contactInvite: "Ar-Ge projeleri, kablosuz haberleşme, RF/mikrodalga, gömülü sistemler pozisyonları veya akademik iş birlikleri için bana e-posta, LinkedIn ve GitHub üzerinden ulaşabilirsiniz.",
+        sendEmail: "E-posta Gönder", copyEmail: "E-postayı Kopyala",
+        nameLbl: "Ad Soyad", subjLbl: "Konu", msgLbl: "Mesaj", submitLbl: "E-posta İstemcisinde Aç",
+        lastUpd: "Son güncelleme:", backTop: "↑ Başa dön",
+        cmdTitle: "Komut Paleti", cmdPh: "Bölüm, tema, dil veya eylem ara...",
+        labTabs: { mod: "Modülasyon", spec: "Spektrum", ant: "Anten Dizisi" },
+        labCap: {
+          mod: "Dijital/analog bilginin radyo dalgasına nasıl kodlandığını ve gürültünün (SNR) kaliteye etkisini gösterir.",
+          spec: "Frekans spektrumundaki aktif radyo sinyallerini ve gürültü tabanını gösterir; fare/dokunmatik ile gezinin.",
+          ant: "Birden çok antenin sinyali tek bir yöne nasıl odakladığını gösterir; fare/dokunmatik ile ışını yönlendirin."
+        },
+        eggMsg: "Radyoamatör selamı! Gizli laboratuvar frekansını buldunuz. Temiz spektrumlar ve düşük gürültülü günler."
+      },
+      en: {
+        skip: "Skip to content",
+        nav: [
+          { id: "home", label: "Home" },
+          { id: "signal-lab", label: "Signal Lab" },
+          { id: "about", label: "About" },
+          { id: "projects", label: "Projects" },
+          { id: "cv", label: "CV" },
+          { id: "contact", label: "Contact" }
+        ],
+        ctaProjects: "My Projects", ctaCv: "Download CV (PDF)",
+        aboutH: "About Me", projH: "Projects / Hardware Showcase", pubH: "Publications",
+        newsH: "News", cvH: "CV", skillsH: "Skills Radar & Tools",
+        vidH: "Videos", contactH: "Contact",
+        all: "All", details: "Details", copy: "Copy", copied: "Copied to clipboard!",
+        showAllPubs: "Show all", showSelPubs: "Show selected only",
+        searchPub: "Search title, author, or keyword...", allYears: "All Years", allTypes: "All Types",
+        cvTabs: { education: "Education", experience: "Experience", awards: "Awards", certificates: "Certificates" },
+        contactInvite: "Feel free to reach out via email, LinkedIn, or GitHub for R&D roles, wireless communications, RF/microwave, embedded systems projects, or academic collaborations.",
+        sendEmail: "Send Email", copyEmail: "Copy Email",
+        nameLbl: "Full Name", subjLbl: "Subject", msgLbl: "Message", submitLbl: "Open in Email Client",
+        lastUpd: "Last updated:", backTop: "↑ Back to top",
+        cmdTitle: "Command Palette", cmdPh: "Search section, theme, language, or action...",
+        labTabs: { mod: "Modulation", spec: "Spectrum", ant: "Antenna Array" },
+        labCap: {
+          mod: "Shows how data is encoded onto a radio wave and how noise (SNR) scatters received symbols.",
+          spec: "Displays active radio signals and noise floor across frequency; move pointer or touch to inspect.",
+          ant: "Demonstrates how multiple antennas steer a focused beam; move pointer or touch to steer."
+        },
+        eggMsg: "Amateur radio greeting! You unlocked the hidden lab frequency. Wishing you clean spectra and low noise."
+      }
+    };
+
+    const SOCIAL_ICONS = {
+      email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+      linkedin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>',
+      github: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>',
+      scholar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+      orcid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 9v7M12 9h2a3.5 3.5 0 0 1 0 7h-2V9z"/><circle cx="8" cy="6.5" r="0.8" fill="currentColor"/></svg>',
+      researchgate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16V8h3a2.5 2.5 0 0 1 0 5H8m3 0 3 3m2-8v4"/></svg>',
+      youtube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>',
+      medium: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="12" r="4.5"/><ellipse cx="15" cy="12" rx="2.5" ry="4.2"/><ellipse cx="20.5" cy="12" rx="1.1" ry="3.8"/></svg>'
+    };
+
+    const PORTRAIT_FALLBACK_SVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d2233"/><stop offset="100%" stop-color="#061019"/></linearGradient></defs><rect width="100" height="100" rx="14" fill="url(#pg)"/><path d="M0 50 H100 M50 0 V100" stroke="rgba(0,229,168,0.14)" stroke-width="0.8"/><circle cx="50" cy="38" r="15" fill="none" stroke="#00e5a8" stroke-width="2"/><path d="M24 84 C24 66 36 58 50 58 C64 58 76 66 76 84" fill="none" stroke="#00e5a8" stroke-width="2"/><text x="50" y="42" text-anchor="middle" fill="#ffb000" font-family="monospace" font-size="11" font-weight="700">SO</text></svg>`;
+
+    const state = {
+      lang: "tr",
+      theme: "dark",
+      projFilter: "ALL",
+      showAllPubs: false,
+      cvTab: "education",
+      labMode: "mod",
+      reducedMotion: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      tabHidden: document.hidden
+    };
+
+    function storageGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
+    function storageSet(key, val) { try { localStorage.setItem(key, val); } catch {} }
+
+    function initPrefs() {
+      const savedLang = storageGet("so_lang");
+      if (savedLang === "tr" || savedLang === "en") state.lang = savedLang;
+      const savedTheme = storageGet("so_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        state.theme = savedTheme;
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        state.theme = "light";
+      }
+      applyTheme();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("theme-btn").textContent = state.theme === "dark" ? "☀" : "☾";
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(UI[state.lang].copied)).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    }
+    function fallbackCopy(txt) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(UI[state.lang].copied); } catch {}
+      ta.remove();
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderPortrait() {
+      const frame = document.getElementById("portrait-frame");
+      if (!SITE.person.avatar) { frame.innerHTML = PORTRAIT_FALLBACK_SVG; return; }
+      const img = document.createElement("img");
+      img.src = SITE.person.avatar;
+      img.alt = SITE.person.name;
+      img.onerror = () => { frame.innerHTML = PORTRAIT_FALLBACK_SVG; };
+      frame.innerHTML = "";
+      frame.appendChild(img);
+    }
+
+    /* ================= RENDERING ================= */
+    function renderAll() {
+      const L = state.lang;
+      const t = UI[L];
+      document.documentElement.lang = L;
+      document.getElementById("skip-link").textContent = t.skip;
+      document.getElementById("lang-btn").textContent = L === "tr" ? "EN" : "TR";
+
+      // Nav (only show optional sections if they have data)
+      const navItems = [...t.nav];
+      if ((SITE.publications || []).length) navItems.splice(4, 0, { id: "publications", label: t.pubH });
+      if ((SITE.news || []).length) navItems.splice(4, 0, { id: "news", label: t.newsH });
+      if ((SITE.videos || []).length) navItems.splice(navItems.length - 1, 0, { id: "videos", label: t.vidH });
+
+      const navHtml = navItems.map(n => `<li><a href="#${n.id}" data-nav="${n.id}">${esc(n.label)}</a></li>`).join("");
+      document.getElementById("nav-links").innerHTML = navHtml;
+      document.getElementById("mobile-nav-links").innerHTML = navHtml;
+      document.querySelectorAll("#mobile-nav-links a").forEach(a => a.addEventListener("click", () => toggleMobileMenu(false)));
+
+      // Hero
+      renderPortrait();
+      document.getElementById("hero-name").textContent = SITE.person.name;
+      document.getElementById("hero-slogan").textContent = SITE.person.slogan[L];
+      document.getElementById("focus-tags").innerHTML = SITE.person.focusAreas[L].map(f => `<span class="chip">${esc(f)}</span>`).join("");
+      document.getElementById("cta-projects").textContent = t.ctaProjects;
+      const ctaCv = document.getElementById("cta-cv");
+      ctaCv.textContent = t.ctaCv;
+      ctaCv.href = SITE.person.cvPdf;
+      document.getElementById("status-text").textContent = SITE.person.status[L];
+
+      const socHtml = SITE.person.socials.map(s =>
+        `<a class="social-link" href="${esc(s.href)}" aria-label="${esc(s.label)}" title="${esc(s.label)}" ${s.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${SOCIAL_ICONS[s.id] || ""}</a>`
+      ).join("");
+      document.getElementById("hero-socials").innerHTML = socHtml;
+      document.getElementById("contact-socials").innerHTML = socHtml;
+
+      // Signal Lab tabs & caption
+      document.getElementById("tab-mod").textContent = t.labTabs.mod;
+      document.getElementById("tab-spec").textContent = t.labTabs.spec;
+      document.getElementById("tab-ant").textContent = t.labTabs.ant;
+      document.getElementById("lab-caption").textContent = t.labCap[state.labMode];
+      renderLabControls();
+
+      // About
+      document.getElementById("about-heading").textContent = t.aboutH;
+      document.getElementById("about-bio").textContent = SITE.about.bio[L];
+      document.getElementById("about-facts").innerHTML = SITE.about.facts.map(f =>
+        `<div class="card"><div class="fact-label">${esc(f.label[L])}</div><div style="font-size:0.9rem;font-weight:500;">${esc(f.value[L])}</div></div>`
+      ).join("");
+      document.getElementById("about-counters").innerHTML = SITE.about.counters.map((c, i) =>
+        `<div class="counter-box"><span class="counter-val" data-target="${c.value}" data-suffix="${esc(c.suffix)}" id="cnt-${i}">0${esc(c.suffix)}</span><span class="counter-lbl">${esc(c.label[L])}</span></div>`
+      ).join("");
+      animateCounters();
+
+      // Projects
+      document.getElementById("projects-heading").textContent = t.projH;
+      renderProjects();
+
+      // Optional sections: Publications, News, Videos
+      const hasPubs = (SITE.publications || []).length > 0;
+      document.getElementById("publications").hidden = !hasPubs;
+      document.getElementById("div-publications").hidden = !hasPubs;
+      if (hasPubs) {
+        document.getElementById("pubs-heading").textContent = t.pubH;
+        document.getElementById("pub-search").placeholder = t.searchPub;
+        populatePubSelects();
+        renderPublications();
+      }
+
+      const hasNews = (SITE.news || []).length > 0;
+      document.getElementById("news").hidden = !hasNews;
+      document.getElementById("div-news").hidden = !hasNews;
+      if (hasNews) {
+        document.getElementById("news-heading").textContent = t.newsH;
+        document.getElementById("news-timeline").innerHTML = SITE.news.map(n =>
+          `<article class="card timeline-item">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+              <span class="chip chip-amber">${esc(n.type[L])}</span>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">${esc(n.date)}</span>
+            </div>
+            <p class="card-desc" style="margin-bottom:8px;">${esc(n.text[L])}</p>
+            ${n.link ? `<a href="${esc(n.link)}" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--accent);" ${n.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>→ ${esc(t.details)}</a>` : ""}
+          </article>`
+        ).join("");
+      }
+
+      const hasVideos = (SITE.videos || []).length > 0;
+      document.getElementById("videos").hidden = !hasVideos;
+      document.getElementById("div-videos").hidden = !hasVideos;
+      if (hasVideos) {
+        document.getElementById("videos-heading").textContent = t.vidH;
+        document.getElementById("videos-grid").innerHTML = SITE.videos.map(v =>
+          `<a class="card" href="${esc(v.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;">
+            <div class="video-thumb">
+              <div class="play-badge" aria-hidden="true">▶</div>
+              <span class="vid-dur">${esc(v.duration)}</span>
+            </div>
+            <h3 class="card-title">${esc(v.title[L])}</h3>
+            <p class="card-desc" style="margin-bottom:0;">${esc(v.desc[L])}</p>
+          </a>`
+        ).join("");
+      }
+
+      // CV
+      document.getElementById("cv-heading").textContent = t.cvH;
+      document.getElementById("cv-download-btn").textContent = t.ctaCv;
+      document.getElementById("cv-download-btn").href = SITE.person.cvPdf;
+      document.getElementById("skills-heading").textContent = t.skillsH;
+      renderCV();
+      renderRadar();
+      document.getElementById("tool-chips").innerHTML = SITE.cv.tools.map(x => `<span class="chip">${esc(x)}</span>`).join("");
+
+      // Contact & Footer
+      document.getElementById("contact-heading").textContent = t.contactH;
+      document.getElementById("contact-invite").textContent = t.contactInvite;
+      const mailBtn = document.getElementById("mailto-btn");
+      mailBtn.textContent = t.sendEmail;
+      mailBtn.href = `mailto:${SITE.person.email}`;
+      document.getElementById("copy-email-btn").textContent = t.copyEmail;
+      document.getElementById("lbl-name").textContent = t.nameLbl;
+      document.getElementById("lbl-subject").textContent = t.subjLbl;
+      document.getElementById("lbl-msg").textContent = t.msgLbl;
+      document.getElementById("form-submit").textContent = t.submitLbl;
+      document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${SITE.person.name}`;
+      document.getElementById("footer-updated").textContent = `${t.lastUpd} ${SITE.person.lastUpdated}`;
+      document.getElementById("back-to-top").textContent = t.backTop;
+      document.getElementById("cmd-title").textContent = t.cmdTitle;
+      document.getElementById("cmd-input").placeholder = t.cmdPh;
+      document.getElementById("egg-msg").textContent = t.eggMsg;
+
+      resetTypewriter();
+    }
+
+    function schematicSvg(idx) {
+      const variants = [
+        '<svg viewBox="0 0 260 100" width="240" height="90" aria-hidden="true"><g stroke="#00e5a8" stroke-width="1.6" fill="none"><path d="M15 50 H55 L63 35 L73 65 L83 35 L93 65 L101 50 H140"/><rect x="140" y="34" width="44" height="32" rx="4" stroke="#ffb000"/><path d="M184 50 H218 M218 32 V68 M228 38 V62 M238 44 V56"/><text x="162" y="54" text-anchor="middle" fill="#ffb000" font-family="monospace" font-size="10" stroke="none">RF</text></g></svg>',
+        '<svg viewBox="0 0 260 100" width="240" height="90" aria-hidden="true"><g stroke="#00e5a8" stroke-width="1.6" fill="none"><rect x="82" y="24" width="96" height="52" rx="5"/><path d="M40 36 H82 M40 50 H82 M40 64 H82 M178 36 H220 M178 50 H220 M178 64 H220"/><text x="130" y="54" text-anchor="middle" fill="#00e5a8" font-family="monospace" font-size="11" stroke="none">SDR / DSP</text></g></svg>',
+        '<svg viewBox="0 0 260 100" width="240" height="90" aria-hidden="true"><g stroke="#00e5a8" stroke-width="1.6" fill="none"><path d="M25 65 Q65 15 105 65 T185 65 T235 35"/><circle cx="105" cy="65" r="3.5" fill="#ffb000" stroke="none"/><circle cx="185" cy="65" r="3.5" fill="#ffb000" stroke="none"/></g></svg>'
+      ];
+      return variants[idx % variants.length];
+    }
+
+    function renderProjects() {
+      const L = state.lang;
+      const cats = ["ALL", "RF", "Gömülü", "Anten", "Yazılım", "IoT"];
+      document.getElementById("project-filters").innerHTML = cats.map(c =>
+        `<button type="button" class="filter-btn ${state.projFilter === c ? "active" : ""}" data-pcat="${c}">${c === "ALL" ? UI[L].all : c}</button>`
+      ).join("");
+      document.querySelectorAll("[data-pcat]").forEach(btn => {
+        btn.addEventListener("click", () => { state.projFilter = btn.dataset.pcat; renderProjects(); });
+      });
+
+      const list = SITE.projects.filter(p => state.projFilter === "ALL" || p.category === state.projFilter || p.tech.includes(state.projFilter));
+      const grid = document.getElementById("projects-grid");
+      grid.innerHTML = list.map((p, idx) =>
+        `<article class="card" style="display:flex;flex-direction:column;cursor:pointer;" data-pid="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.title[L])}">
+          <div class="schematic-box" data-pimg="${esc(p.image || "")}" data-pidx="${idx}">${schematicSvg(idx)}</div>
+          <h3 class="card-title">${esc(p.title[L])}</h3>
+          <p class="card-desc">${esc(p.short[L])}</p>
+          <div class="card-tags">${p.tech.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+          <div class="card-links">
+            ${p.links.github ? `<a class="btn btn-sm btn-secondary" href="${esc(p.links.github)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub</a>` : ""}
+            ${p.links.demo ? `<a class="btn btn-sm btn-secondary" href="${esc(p.links.demo)}" onclick="event.stopPropagation()">Demo</a>` : ""}
+            ${p.links.report ? `<a class="btn btn-sm btn-secondary" href="${esc(p.links.report)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">PDF</a>` : ""}
+          </div>
+        </article>`
+      ).join("");
+
+      // Load optional project images with graceful SVG fallback
+      grid.querySelectorAll(".schematic-box[data-pimg]").forEach(box => {
+        const src = box.dataset.pimg;
+        if (!src) return;
+        const img = new Image();
+        img.alt = "";
+        img.onload = () => { box.innerHTML = ""; box.appendChild(img); };
+        img.src = src;
+      });
+
+      document.querySelectorAll("[data-pid]").forEach(card => {
+        const open = () => {
+          const p = SITE.projects.find(x => x.id === card.dataset.pid);
+          if (!p) return;
+          openModal(p.title[L], `
+            <p class="card-desc" style="color:var(--text);">${esc(p.details[L])}</p>
+            <div class="card-tags" style="margin-top:12px;">${p.tech.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+            <div class="card-links" style="margin-top:16px;">
+              ${p.links.github ? `<a class="btn btn-sm btn-primary" href="${esc(p.links.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}
+              ${p.links.report ? `<a class="btn btn-sm btn-secondary" href="${esc(p.links.report)}" target="_blank" rel="noopener">Rapor / PDF</a>` : ""}
+            </div>
+          `);
+        };
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      });
+    }
+
+    function populatePubSelects() {
+      const L = state.lang;
+      const years = [...new Set(SITE.publications.map(p => p.year))].sort((a, b) => b - a);
+      const ySel = document.getElementById("pub-year");
+      const curY = ySel.value || "ALL";
+      ySel.innerHTML = `<option value="ALL">${UI[L].allYears}</option>` + years.map(y => `<option value="${y}">${y}</option>`).join("");
+      ySel.value = curY;
+
+      const types = ["Dergi", "Konferans", "Tez", "Patent"];
+      const tSel = document.getElementById("pub-type");
+      const curT = tSel.value || "ALL";
+      tSel.innerHTML = `<option value="ALL">${UI[L].allTypes}</option>` + types.map(tp => `<option value="${tp}">${tp}</option>`).join("");
+      tSel.value = curT;
+    }
+
+    function renderPublications() {
+      const L = state.lang;
+      const t = UI[L];
+      const q = (document.getElementById("pub-search").value || "").toLowerCase().trim();
+      const y = document.getElementById("pub-year").value || "ALL";
+      const tp = document.getElementById("pub-type").value || "ALL";
+      document.getElementById("pub-toggle-all").textContent = state.showAllPubs ? t.showSelPubs : t.showAllPubs;
+
+      const filtered = SITE.publications.filter(p => {
+        if (!state.showAllPubs && !q && y === "ALL" && tp === "ALL" && !p.selected) return false;
+        if (y !== "ALL" && String(p.year) !== y) return false;
+        if (tp !== "ALL" && p.type !== tp) return false;
+        if (q && !(p.title[L].toLowerCase().includes(q) || p.authors.toLowerCase().includes(q) || p.venue.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById("pub-list").innerHTML = filtered.length ? filtered.map(p => {
+        const authorsHtml = esc(p.authors).replace(/Samet Öztürk/g, "<strong>Samet Öztürk</strong>");
+        return `<article class="card">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <span class="chip">${esc(p.type)}</span>
+            <span class="chip">${p.year}</span>
+            ${p.badges.map(b => `<span class="chip chip-amber">${esc(b)}</span>`).join("")}
+          </div>
+          <h3 class="card-title">${esc(p.title[L])}</h3>
+          <p class="pub-authors">${authorsHtml}</p>
+          <div class="pub-meta">${esc(p.venue)}</div>
+          <div class="card-links">
+            ${p.links.arxiv ? `<a class="btn btn-sm btn-secondary" href="${esc(p.links.arxiv)}" target="_blank" rel="noopener">arXiv</a>` : ""}
+            ${p.links.doi ? `<a class="btn btn-sm btn-secondary" href="${esc(p.links.doi)}" target="_blank" rel="noopener">DOI</a>` : ""}
+            ${p.links.code ? `<a class="btn btn-sm btn-secondary" href="${esc(p.links.code)}" target="_blank" rel="noopener">Code</a>` : ""}
+            ${p.links.pdf ? `<a class="btn btn-sm btn-secondary" href="${esc(p.links.pdf)}" target="_blank" rel="noopener">PDF</a>` : ""}
+            <button type="button" class="btn btn-sm btn-primary" data-bib="${esc(p.id)}">BibTeX</button>
+          </div>
+        </article>`;
+      }).join("") : `<div class="card"><p class="card-desc" style="margin:0;">—</p></div>`;
+
+      document.querySelectorAll("[data-bib]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = SITE.publications.find(x => x.id === btn.dataset.bib);
+          if (!p) return;
+          openModal("BibTeX", `
+            <pre class="code-box">${esc(p.bibtex)}</pre>
+            <button type="button" class="btn btn-primary btn-sm" id="copy-bib-btn" style="margin-top:12px;">${esc(t.copy)}</button>
+          `);
+          document.getElementById("copy-bib-btn").addEventListener("click", () => copyText(p.bibtex));
+        });
+      });
+    }
+
+    function renderCV() {
+      const L = state.lang;
+      const tabs = UI[L].cvTabs;
+      document.getElementById("cv-tabs").innerHTML = Object.entries(tabs).map(([k, lbl]) =>
+        `<button type="button" role="tab" aria-selected="${state.cvTab === k}" class="filter-btn ${state.cvTab === k ? "active" : ""}" data-cvtab="${k}">${esc(lbl)}</button>`
+      ).join("");
+      document.querySelectorAll("[data-cvtab]").forEach(btn => {
+        btn.addEventListener("click", () => { state.cvTab = btn.dataset.cvtab; renderCV(); });
+      });
+
+      const items = SITE.cv[state.cvTab] || [];
+      const container = document.getElementById("cv-content");
+      container.innerHTML = items.map(it =>
+        `<article class="card timeline-item">
+          <div class="org-card-row">
+            <div class="org-logo-box is-fallback" data-logo="${esc(it.logo || "")}" data-fallback="${esc(it.logoFallback || "SO")}">
+              <span class="org-logo-fallback">${esc(it.logoFallback || "SO")}</span>
+            </div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--amber);margin-bottom:4px;">${esc(it.period)}</div>
+              <h3 class="card-title">${esc(it.title[L])}</h3>
+              <div style="font-size:0.86rem;color:var(--accent);margin-bottom:6px;">${esc(it.org)}</div>
+              <p class="card-desc" style="margin:0;">${esc(it.desc[L])}</p>
+            </div>
+          </div>
+        </article>`
+      ).join("");
+
+      // Load organization logos; keep clean monogram badge if image not uploaded yet
+      container.querySelectorAll(".org-logo-box[data-logo]").forEach(box => {
+        const src = box.dataset.logo;
+        if (!src) return;
+        const img = new Image();
+        img.alt = box.dataset.fallback || "";
+        img.onload = () => {
+          box.classList.remove("is-fallback");
+          box.innerHTML = "";
+          box.appendChild(img);
+        };
+        img.src = src;
+      });
+    }
+
+    function renderRadar() {
+      const L = state.lang;
+      const skills = SITE.cv.radarSkills;
+      const cx = 160, cy = 150, R = 95, n = skills.length;
+      let html = "";
+      [0.25, 0.5, 0.75, 1].forEach(r => {
+        const pts = skills.map((_, i) => {
+          const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+          return `${(cx + Math.cos(a) * R * r).toFixed(1)},${(cy + Math.sin(a) * R * r).toFixed(1)}`;
+        }).join(" ");
+        html += `<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1"/>`;
+      });
+      skills.forEach((s, i) => {
+        const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const x2 = cx + Math.cos(a) * R, y2 = cy + Math.sin(a) * R;
+        const lx = cx + Math.cos(a) * (R + 24), ly = cy + Math.sin(a) * (R + 18);
+        html += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>`;
+        html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10">${esc(s.label[L])}</text>`;
+      });
+      const dataPts = skills.map((s, i) => {
+        const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const r = R * (s.value / 100);
+        return `${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`;
+      }).join(" ");
+      html += `<polygon points="${dataPts}" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2"/>`;
+      skills.forEach((s, i) => {
+        const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const r = R * (s.value / 100);
+        html += `<circle cx="${(cx + Math.cos(a) * r).toFixed(1)}" cy="${(cy + Math.sin(a) * r).toFixed(1)}" r="3.5" fill="var(--amber)"/>`;
+      });
+      document.getElementById("radar-svg").innerHTML = html;
+    }
+
+    /* ================= COUNTERS & TYPEWRITER ================= */
+    function animateCounters() {
+      document.querySelectorAll(".counter-val").forEach(el => {
+        const target = Number(el.dataset.target) || 0;
+        const suffix = el.dataset.suffix || "";
+        if (state.reducedMotion) { el.textContent = target + suffix; return; }
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target / 24));
+        const iv = setInterval(() => {
+          cur += step;
+          if (cur >= target) { el.textContent = target + suffix; clearInterval(iv); }
+          else el.textContent = cur + suffix;
+        }, 35);
+      });
+    }
+
+    let twTimer, twIdx = 0, twChar = 0, twDel = false;
+    function resetTypewriter() {
+      clearTimeout(twTimer);
+      twIdx = 0; twChar = 0; twDel = false;
+      const list = SITE.person.rotatingTitles[state.lang];
+      const el = document.getElementById("typewriter");
+      if (state.reducedMotion) { el.textContent = list[0]; return; }
+      const tick = () => {
+        if (state.tabHidden) { twTimer = setTimeout(tick, 400); return; }
+        const full = list[twIdx % list.length];
+        el.textContent = full.slice(0, twChar);
+        if (!twDel) {
+          if (twChar < full.length) { twChar++; twTimer = setTimeout(tick, 55); }
+          else { twDel = true; twTimer = setTimeout(tick, 1800); }
+        } else {
+          if (twChar > 0) { twChar--; twTimer = setTimeout(tick, 30); }
+          else { twDel = false; twIdx++; twTimer = setTimeout(tick, 300); }
+        }
+      };
+      tick();
+    }
+
+    /* ================= MORSE CODE ON NAME HOVER ================= */
+    const MORSE = { S:"...", A:".-", M:"--", E:".", T:"-", O:"---", Z:"--..", U:"..-", R:".-.", K:"-.-" };
+    let morseRunning = false;
+    async function playMorseName() {
+      if (morseRunning || state.reducedMotion) return;
+      morseRunning = true;
+      const dot = document.getElementById("morse-dot");
+      const lbl = document.getElementById("morse-label");
+      const text = "SAMET OZTURK";
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      for (const ch of text) {
+        if (!morseRunning) break;
+        if (ch === " ") { lbl.textContent = "·"; await sleep(220); continue; }
+        const code = MORSE[ch] || "";
+        lbl.textContent = `${ch} ${code}`;
+        for (const sym of code) {
+          dot.classList.add("lit");
+          await sleep(sym === "-" ? 210 : 75);
+          dot.classList.remove("lit");
+          await sleep(75);
+        }
+        await sleep(140);
+      }
+      dot.classList.remove("lit");
+      lbl.textContent = "MORSE";
+      morseRunning = false;
+    }
+
+    /* ================= SIGNAL LAB (CANVAS) ================= */
+    const lab = {
+      modType: "QPSK",
+      fc: 6,
+      fm: 1.5,
+      snr: 14,
+      centerGHz: 2.44,
+      spanMHz: 60,
+      markerX: 0.5,
+      antN: 8,
+      steerDeg: 20,
+      phase: 0
+    };
+
+    function erfcApprox(x) {
+      const a = Math.abs(x);
+      const t = 1 / (1 + 0.3275911 * a);
+      const poly = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
+      const r = poly * Math.exp(-a * a);
+      return x >= 0 ? r : 2 - r;
+    }
+    function Qfunc(x) { return 0.5 * erfcApprox(x / Math.SQRT2); }
+    function gaussianNoise() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    function calcBER() {
+      const lin = Math.pow(10, lab.snr / 10);
+      if (lab.modType === "AM" || lab.modType === "FM") return `Analog (SNR: ${lab.snr} dB)`;
+      let ber = 0;
+      if (lab.modType === "BPSK") ber = Qfunc(Math.sqrt(2 * lin));
+      else if (lab.modType === "QPSK") ber = Qfunc(Math.sqrt(lin));
+      else if (lab.modType === "16-QAM") ber = 0.75 * Qfunc(Math.sqrt(lin / 5));
+      return ber < 1e-9 ? "< 1.0e-9" : ber.toExponential(2);
+    }
+
+    function renderLabControls() {
+      const wrap = document.getElementById("lab-controls");
+      if (state.labMode === "mod") {
+        const mods = ["AM", "FM", "BPSK", "QPSK", "16-QAM"];
+        wrap.innerHTML = `
+          <div class="ctrl-row">${mods.map(m => `<button type="button" class="mod-btn ${lab.modType === m ? "active" : ""}" data-mod="${m}">${m}</button>`).join("")}</div>
+          <div class="ctrl-row">
+            <div class="slider-group"><label>fc (Hz) <output id="o-fc">${lab.fc}</output></label><input type="range" id="s-fc" min="2" max="14" step="0.5" value="${lab.fc}"></div>
+            <div class="slider-group"><label>fm (Hz) <output id="o-fm">${lab.fm}</output></label><input type="range" id="s-fm" min="0.5" max="4" step="0.25" value="${lab.fm}"></div>
+            <div class="slider-group"><label>SNR (dB) <output id="o-snr">${lab.snr}</output></label><input type="range" id="s-snr" min="0" max="26" step="1" value="${lab.snr}"></div>
+          </div>
+          <div class="lab-readout"><span>MODE: <strong>${lab.modType}</strong></span><span>BER (est.): <strong id="ber-out">${calcBER()}</strong></span></div>
+        `;
+        wrap.querySelectorAll("[data-mod]").forEach(b => b.addEventListener("click", () => { lab.modType = b.dataset.mod; renderLabControls(); }));
+        document.getElementById("s-fc").addEventListener("input", e => { lab.fc = +e.target.value; document.getElementById("o-fc").textContent = lab.fc; });
+        document.getElementById("s-fm").addEventListener("input", e => { lab.fm = +e.target.value; document.getElementById("o-fm").textContent = lab.fm; });
+        document.getElementById("s-snr").addEventListener("input", e => {
+          lab.snr = +e.target.value;
+          document.getElementById("o-snr").textContent = lab.snr;
+          document.getElementById("ber-out").textContent = calcBER();
+        });
+      } else if (state.labMode === "spec") {
+        wrap.innerHTML = `
+          <div class="ctrl-row">
+            <div class="slider-group"><label>Center (GHz) <output id="o-cf">${lab.centerGHz.toFixed(3)}</output></label><input type="range" id="s-cf" min="2.400" max="2.480" step="0.002" value="${lab.centerGHz}"></div>
+            <div class="slider-group"><label>Span (MHz) <output id="o-sp">${lab.spanMHz}</output></label><input type="range" id="s-sp" min="15" max="100" step="5" value="${lab.spanMHz}"></div>
+          </div>
+          <div class="lab-readout"><span>MARKER: <strong id="mk-freq">2.440 GHz</strong></span><span>POWER: <strong id="mk-pwr">-62.0 dBm</strong></span><span>RBW: <strong>100 kHz</strong></span></div>
+        `;
+        document.getElementById("s-cf").addEventListener("input", e => { lab.centerGHz = +e.target.value; document.getElementById("o-cf").textContent = lab.centerGHz.toFixed(3); });
+        document.getElementById("s-sp").addEventListener("input", e => { lab.spanMHz = +e.target.value; document.getElementById("o-sp").textContent = lab.spanMHz; });
+      } else {
+        wrap.innerHTML = `
+          <div class="ctrl-row">
+            <div class="slider-group"><label>N (d = λ/2) <output id="o-n">${lab.antN}</output></label><input type="range" id="s-n" min="2" max="32" step="1" value="${lab.antN}"></div>
+            <div class="slider-group"><label>θ₀ (deg) <output id="o-th">${lab.steerDeg}°</output></label><input type="range" id="s-th" min="-70" max="70" step="1" value="${lab.steerDeg}"></div>
+          </div>
+          <div class="lab-readout"><span>θ₀: <strong id="ant-th">${lab.steerDeg}°</strong></span><span>HPBW: <strong id="ant-bw">--</strong></span><span>SLL: <strong id="ant-sll">--</strong></span></div>
+        `;
+        document.getElementById("s-n").addEventListener("input", e => { lab.antN = +e.target.value; document.getElementById("o-n").textContent = lab.antN; });
+        document.getElementById("s-th").addEventListener("input", e => { lab.steerDeg = +e.target.value; document.getElementById("o-th").textContent = lab.steerDeg + "°"; });
+      }
+    }
+
+    const canvas = document.getElementById("lab-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawScopeGrid(w, h) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(0,229,168,0.11)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= w; x += w / 10) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y <= h; y += h / 6) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    }
+
+    function drawModLab(w, h) {
+      drawScopeGrid(w, h);
+      const splitX = Math.floor(w * 0.62);
+      ctx.strokeStyle = "rgba(255,176,0,0.35)";
+      ctx.beginPath(); ctx.moveTo(splitX, 8); ctx.lineTo(splitX, h - 34); ctx.stroke();
+
+      const midY = (h - 28) / 2;
+      const amp = (h - 70) * 0.34;
+      const noiseScale = Math.pow(10, -lab.snr / 20) * 0.9;
+      ctx.strokeStyle = "#00e5a8";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let x = 10; x < splitX - 10; x++) {
+        const t = (x - 10) / (splitX - 20);
+        const ph = 2 * Math.PI * lab.fc * t + lab.phase;
+        const msg = Math.sin(2 * Math.PI * lab.fm * t + lab.phase * 0.25);
+        let yv = 0;
+        if (lab.modType === "AM") yv = (1 + 0.65 * msg) * 0.6 * Math.sin(ph);
+        else if (lab.modType === "FM") yv = Math.sin(ph + 2.4 * Math.sin(2 * Math.PI * lab.fm * t));
+        else if (lab.modType === "BPSK") { const b = Math.sin(2 * Math.PI * lab.fm * t) >= 0 ? 1 : -1; yv = b * Math.sin(ph); }
+        else if (lab.modType === "QPSK") { const s = Math.floor((t * lab.fm * 4 + lab.phase * 0.15) % 4); yv = Math.sin(ph + s * Math.PI / 2); }
+        else { const s = Math.floor((t * lab.fm * 6 + lab.phase * 0.15) % 4); const a = (s % 2 === 0 ? 0.45 : 1.0); yv = a * Math.sin(ph + s * Math.PI / 2); }
+        yv += (Math.random() - 0.5) * noiseScale * 0.8;
+        const py = midY - yv * amp;
+        if (x === 10) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+      }
+      ctx.stroke();
+
+      const cx = splitX + (w - splitX) / 2;
+      const cy = midY;
+      const r = Math.min((w - splitX) * 0.36, (h - 70) * 0.38);
+      ctx.strokeStyle = "rgba(0,229,168,0.28)";
+      ctx.beginPath(); ctx.moveTo(cx - r * 1.2, cy); ctx.lineTo(cx + r * 1.2, cy); ctx.moveTo(cx, cy - r * 1.2); ctx.lineTo(cx, cy + r * 1.2); ctx.stroke();
+
+      let ideal = [];
+      if (lab.modType === "BPSK") ideal = [[-1, 0], [1, 0]];
+      else if (lab.modType === "QPSK") ideal = [[0.7, 0.7], [-0.7, 0.7], [-0.7, -0.7], [0.7, -0.7]];
+      else if (lab.modType === "16-QAM") {
+        [-0.9, -0.3, 0.3, 0.9].forEach(i => [-0.9, -0.3, 0.3, 0.9].forEach(q => ideal.push([i, q])));
+      } else {
+        for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2; ideal.push([Math.cos(a) * 0.75, Math.sin(a) * 0.75]); }
+      }
+      const sigma = Math.pow(10, -lab.snr / 20) * 0.85;
+      ctx.fillStyle = "rgba(0,229,168,0.75)";
+      const samples = lab.modType === "16-QAM" ? 6 : 14;
+      ideal.forEach(([ix, iy]) => {
+        for (let k = 0; k < samples; k++) {
+          const px = cx + (ix + gaussianNoise() * sigma) * r;
+          const py = cy - (iy + gaussianNoise() * sigma) * r;
+          ctx.fillRect(px - 1.2, py - 1.2, 2.4, 2.4);
+        }
+        ctx.fillStyle = "#ffb000";
+        ctx.beginPath(); ctx.arc(cx + ix * r, cy - iy * r, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(0,229,168,0.75)";
+      });
+    }
+
+    const SPEC_PEAKS = [
+      { f: 2.412, bw: 0.0045, p: -38 },
+      { f: 2.426, bw: 0.0018, p: -52 },
+      { f: 2.440, bw: 0.0022, p: -29 },
+      { f: 2.456, bw: 0.0050, p: -44 },
+      { f: 2.472, bw: 0.0016, p: -49 }
+    ];
+
+    function specPowerAt(fGHz, tPhase) {
+      let dbm = -95 + Math.sin(fGHz * 900 + tPhase) * 1.4 + (Math.random() - 0.5) * 2.2;
+      for (const pk of SPEC_PEAKS) {
+        const d = (fGHz - pk.f) / pk.bw;
+        const val = pk.p + Math.sin(tPhase * 1.3 + pk.f * 20) * 1.1;
+        const contrib = val - 12 * d * d;
+        if (contrib > dbm) dbm = contrib;
+      }
+      return Math.max(-105, Math.min(-15, dbm));
+    }
+
+    function drawSpecLab(w, h) {
+      drawScopeGrid(w, h);
+      const top = 16, bot = h - 38;
+      const fStart = lab.centerGHz - lab.spanMHz / 2000;
+      const fSpanGHz = lab.spanMHz / 1000;
+
+      ctx.beginPath();
+      const pts = [];
+      for (let x = 10; x <= w - 10; x += 2) {
+        const frac = (x - 10) / (w - 20);
+        const f = fStart + frac * fSpanGHz;
+        const p = specPowerAt(f, lab.phase);
+        const y = bot - ((p + 105) / 90) * (bot - top);
+        pts.push([x, y, f, p]);
+        if (x === 10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "#00e5a8";
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
+
+      ctx.lineTo(w - 10, bot); ctx.lineTo(10, bot); ctx.closePath();
+      ctx.fillStyle = "rgba(0,229,168,0.12)";
+      ctx.fill();
+
+      const idx = Math.min(pts.length - 1, Math.max(0, Math.round(lab.markerX * (pts.length - 1))));
+      const [mx, my, mf, mp] = pts[idx];
+      ctx.strokeStyle = "rgba(255,176,0,0.65)";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(mx, top); ctx.lineTo(mx, bot); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#ffb000";
+      ctx.beginPath(); ctx.arc(mx, my, 4.5, 0, Math.PI * 2); ctx.fill();
+
+      const mfEl = document.getElementById("mk-freq");
+      const mpEl = document.getElementById("mk-pwr");
+      if (mfEl) mfEl.textContent = mf.toFixed(4) + " GHz";
+      if (mpEl) mpEl.textContent = mp.toFixed(1) + " dBm";
+    }
+
+    function arrayFactor(thetaRad, theta0Rad, N) {
+      const psi = Math.PI * (Math.sin(thetaRad) - Math.sin(theta0Rad));
+      const num = Math.sin((N * psi) / 2);
+      const den = N * Math.sin(psi / 2);
+      if (Math.abs(den) < 1e-6) return 1;
+      return Math.abs(num / den);
+    }
+
+    function drawAntLab(w, h) {
+      drawScopeGrid(w, h);
+      const cx = w / 2, cy = (h - 24) / 2;
+      const R = Math.min(w, h - 46) * 0.43;
+
+      ctx.strokeStyle = "rgba(0,229,168,0.22)";
+      ctx.lineWidth = 1;
+      [0.25, 0.5, 0.75, 1].forEach(r => { ctx.beginPath(); ctx.arc(cx, cy, R * r, 0, Math.PI * 2); ctx.stroke(); });
+      ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+
+      const th0 = (lab.steerDeg * Math.PI) / 180;
+      ctx.beginPath();
+      let maxSll = -40;
+      const steps = 360;
+      for (let i = 0; i <= steps; i++) {
+        const deg = -90 + (180 * i) / steps;
+        const rad = (deg * Math.PI) / 180;
+        const af = arrayFactor(rad, th0, lab.antN);
+        const db = Math.max(-40, 20 * Math.log10(Math.max(af, 1e-4)));
+        const rr = ((db + 40) / 40) * R;
+        const plotA = rad - Math.PI / 2;
+        const px = cx + Math.cos(plotA) * rr;
+        const py = cy + Math.sin(plotA) * rr;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+
+        const nullSep = 115 / lab.antN;
+        if (Math.abs(deg - lab.steerDeg) > nullSep && db > maxSll) maxSll = db;
+      }
+      ctx.strokeStyle = "#00e5a8";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "rgba(0,229,168,0.16)";
+      ctx.fill();
+
+      const sa = th0 - Math.PI / 2;
+      ctx.strokeStyle = "#ffb000";
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(sa) * R, cy + Math.sin(sa) * R); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const hpbw = Math.min(180, (101.5 / (lab.antN * Math.max(0.25, Math.cos(th0))))).toFixed(1);
+      const thEl = document.getElementById("ant-th");
+      const bwEl = document.getElementById("ant-bw");
+      const sllEl = document.getElementById("ant-sll");
+      if (thEl) thEl.textContent = lab.steerDeg + "°";
+      if (bwEl) bwEl.textContent = hpbw + "°";
+      if (sllEl) sllEl.textContent = lab.antN <= 2 ? "N/A" : maxSll.toFixed(1) + " dB";
+    }
+
+    function labPointer(e) {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      if (state.labMode === "spec") {
+        lab.markerX = Math.max(0, Math.min(1, x));
+      } else if (state.labMode === "ant") {
+        const dx = (e.clientX - rect.left) - rect.width / 2;
+        const dy = (e.clientY - rect.top) - (rect.height - 24) / 2;
+        const ang = Math.atan2(dx, -dy) * (180 / Math.PI);
+        lab.steerDeg = Math.round(Math.max(-70, Math.min(70, ang)));
+        const sl = document.getElementById("s-th");
+        const out = document.getElementById("o-th");
+        if (sl) sl.value = lab.steerDeg;
+        if (out) out.textContent = lab.steerDeg + "°";
+      }
+      if (state.reducedMotion) drawLabFrame();
+    }
+
+    let dragging = false;
+    canvas.addEventListener("pointerdown", e => { dragging = true; labPointer(e); });
+    canvas.addEventListener("pointermove", e => { if (dragging || state.labMode === "spec") labPointer(e); });
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    function drawLabFrame() {
+      const rect = canvas.getBoundingClientRect();
+      if (state.labMode === "mod") drawModLab(rect.width, rect.height);
+      else if (state.labMode === "spec") drawSpecLab(rect.width, rect.height);
+      else drawAntLab(rect.width, rect.height);
+    }
+
+    let rafId = null;
+    function labLoop() {
+      if (!state.tabHidden) {
+        if (!state.reducedMotion) lab.phase += 0.06;
+        drawLabFrame();
+      }
+      if (!state.reducedMotion) rafId = requestAnimationFrame(labLoop);
+    }
+
+    /* ================= MODALS & FOCUS TRAP ================= */
+    let lastFocused = null;
+    function trapFocus(container, e) {
+      if (e.key !== "Tab") return;
+      const focusables = container.querySelectorAll('a[href],button:not([disabled]),input,textarea,select,[tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+
+    function openModal(title, html) {
+      lastFocused = document.activeElement;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = html;
+      const bd = document.getElementById("modal-backdrop");
+      bd.classList.add("open");
+      document.getElementById("modal-close").focus();
+    }
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+      if (lastFocused) lastFocused.focus();
+    }
+
+    /* ================= COMMAND PALETTE ================= */
+    let cmdSel = 0, cmdFiltered = [];
+    function getCommands() {
+      const t = UI[state.lang];
+      const cmds = t.nav.map(n => ({
+        label: n.label,
+        hint: "#" + n.id,
+        run: () => { location.hash = "#" + n.id; }
+      }));
+      cmds.push(
+        { label: state.lang === "tr" ? "Dili Değiştir (EN)" : "Switch Language (TR)", hint: "LANG", run: toggleLang },
+        { label: state.lang === "tr" ? "Tema Değiştir (Açık/Koyu)" : "Toggle Theme (Light/Dark)", hint: "THEME", run: toggleTheme },
+        { label: t.copyEmail, hint: "COPY", run: () => copyText(SITE.person.email) }
+      );
+      return cmds;
+    }
+
+    function renderCmdList() {
+      const q = (document.getElementById("cmd-input").value || "").toLowerCase().trim();
+      cmdFiltered = getCommands().filter(c => !q || c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
+      if (cmdSel >= cmdFiltered.length) cmdSel = 0;
+      document.getElementById("cmd-list").innerHTML = cmdFiltered.map((c, i) =>
+        `<li><button type="button" class="cmd-item ${i === cmdSel ? "selected" : ""}" data-ci="${i}"><span>${esc(c.label)}</span><span style="opacity:0.65;">${esc(c.hint)}</span></button></li>`
+      ).join("");
+      document.querySelectorAll("[data-ci]").forEach(b => b.addEventListener("click", () => {
+        cmdFiltered[+b.dataset.ci].run();
+        closeCmd();
+      }));
+    }
+    function openCmd() {
+      lastFocused = document.activeElement;
+      document.getElementById("cmd-backdrop").classList.add("open");
+      const inp = document.getElementById("cmd-input");
+      inp.value = ""; cmdSel = 0;
+      renderCmdList();
+      inp.focus();
+    }
+    function closeCmd() {
+      document.getElementById("cmd-backdrop").classList.remove("open");
+      if (lastFocused) lastFocused.focus();
+    }
+
+    /* ================= EASTER EGG (KONAMI / 5 LOGO CLICKS) ================= */
+    function triggerEasterEgg() {
+      const ov = document.getElementById("egg-overlay");
+      const pre = document.getElementById("egg-ascii");
+      const frames = [
+        "  ... .- -- . -   --- --.. - ..- .-. -.-  \n  [RF LOCK: 144.300 MHz]  ~~~/\\~~~/\\~~~",
+        "  --... ...--   -.. .   ... ---          \n  [CARRIER SYNC: OK]      ~~~/\\~~~/\\~~~"
+      ];
+      let f = 0;
+      pre.textContent = frames[0];
+      ov.classList.add("open");
+      const iv = setInterval(() => { f = (f + 1) % frames.length; pre.textContent = frames[f]; }, 450);
+      const stop = () => { clearInterval(iv); ov.classList.remove("open"); };
+      document.getElementById("egg-close").onclick = stop;
+    }
+
+    /* ================= CONTROLS & EVENTS ================= */
+    function toggleLang() {
+      state.lang = state.lang === "tr" ? "en" : "tr";
+      storageSet("so_lang", state.lang);
+      renderAll();
+    }
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      storageSet("so_theme", state.theme);
+      applyTheme();
+    }
+    function toggleMobileMenu(force) {
+      const m = document.getElementById("mobile-menu");
+      const btn = document.getElementById("menu-btn");
+      const open = typeof force === "boolean" ? force : !m.classList.contains("open");
+      m.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    }
+
+    document.getElementById("lang-btn").addEventListener("click", toggleLang);
+    document.getElementById("theme-btn").addEventListener("click", toggleTheme);
+    document.getElementById("menu-btn").addEventListener("click", () => toggleMobileMenu());
+    document.getElementById("cmd-btn").addEventListener("click", openCmd);
+    document.getElementById("cmd-close").addEventListener("click", closeCmd);
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("copy-email-btn").addEventListener("click", () => copyText(SITE.person.email));
+    document.getElementById("pub-search").addEventListener("input", renderPublications);
+    document.getElementById("pub-year").addEventListener("change", renderPublications);
+    document.getElementById("pub-type").addEventListener("change", renderPublications);
+    document.getElementById("pub-toggle-all").addEventListener("click", () => { state.showAllPubs = !state.showAllPubs; renderPublications(); });
+
+    document.getElementById("hero-name").addEventListener("mouseenter", playMorseName);
+    document.getElementById("hero-name").addEventListener("focus", playMorseName);
+
+    document.querySelectorAll(".lab-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".lab-tab").forEach(t => { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        state.labMode = tab.dataset.lab;
+        document.getElementById("lab-caption").textContent = UI[state.lang].labCap[state.labMode];
+        renderLabControls();
+        drawLabFrame();
+      });
+    });
+
+    document.getElementById("contact-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("f-name").value.trim();
+      const subj = document.getElementById("f-subject").value.trim();
+      const msg = document.getElementById("f-msg").value.trim();
+      const body = `${msg}\n\n— ${name}`;
+      window.location.href = `mailto:${encodeURIComponent(SITE.person.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    });
+
+    let logoClicks = 0, logoTimer;
+    document.getElementById("brand-btn").addEventListener("click", () => {
+      logoClicks++;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => { logoClicks = 0; }, 1600);
+      if (logoClicks >= 5) { logoClicks = 0; triggerEasterEgg(); }
+      else window.scrollTo({ top: 0, behavior: state.reducedMotion ? "auto" : "smooth" });
+    });
+
+    const KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
+    let kPos = 0;
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); return; }
+      if (e.key === "Escape") { closeModal(); closeCmd(); toggleMobileMenu(false); document.getElementById("egg-overlay").classList.remove("open"); }
+      if (document.getElementById("modal-backdrop").classList.contains("open")) trapFocus(document.getElementById("modal-dialog"), e);
+      if (document.getElementById("cmd-backdrop").classList.contains("open")) {
+        if (e.key === "ArrowDown") { e.preventDefault(); cmdSel = (cmdSel + 1) % Math.max(1, cmdFiltered.length); renderCmdList(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); cmdSel = (cmdSel - 1 + Math.max(1, cmdFiltered.length)) % Math.max(1, cmdFiltered.length); renderCmdList(); }
+        else if (e.key === "Enter" && cmdFiltered[cmdSel]) { e.preventDefault(); cmdFiltered[cmdSel].run(); closeCmd(); }
+      }
+      if (e.key === KONAMI[kPos] || e.key.toLowerCase() === KONAMI[kPos]) {
+        kPos++;
+        if (kPos === KONAMI.length) { kPos = 0; triggerEasterEgg(); }
+      } else kPos = 0;
+    });
+
+    document.getElementById("cmd-input").addEventListener("input", () => { cmdSel = 0; renderCmdList(); });
+    document.getElementById("modal-backdrop").addEventListener("click", e => { if (e.target.id === "modal-backdrop") closeModal(); });
+    document.getElementById("cmd-backdrop").addEventListener("click", e => { if (e.target.id === "cmd-backdrop") closeCmd(); });
+
+    function onScroll() {
+      const h = document.documentElement;
+      const pct = h.scrollHeight > h.clientHeight ? (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 : 0;
+      document.getElementById("signal-bar").style.width = pct.toFixed(1) + "%";
+
+      const ids = ["home", "signal-lab", "about", "projects", "publications", "news", "cv", "videos", "contact"];
+      let active = "home";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && !el.hidden && el.getBoundingClientRect().top <= 140) active = id;
+      }
+      document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === active));
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    if (!state.reducedMotion) {
+      window.addEventListener("mousemove", e => {
+        const x = (e.clientX / window.innerWidth - 0.5) * -14;
+        const y = (e.clientY / window.innerHeight - 0.5) * -14;
+        document.getElementById("pcb-bg").style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      }, { passive: true });
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("local-clock").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+    setInterval(updateClock, 1000);
+
+    document.addEventListener("visibilitychange", () => { state.tabHidden = document.hidden; });
+    window.addEventListener("resize", () => { resizeCanvas(); drawLabFrame(); });
+
+    // Boot
+    initPrefs();
+    renderAll();
+    updateClock();
+    resizeCanvas();
+    drawLabFrame();
+    if (!state.reducedMotion) rafId = requestAnimationFrame(labLoop);
+  </script>
+</body>
+</html>
