@@ -1032,7 +1032,7 @@
       .chapter-pill { transition: none !important; }
     }
 
-    .cursor{display:none}
+    .cursor{display:inline-block;width:2.5px;height:1.05em;background:var(--accent);vertical-align:-0.16em;margin-left:3px;border-radius:1px;animation:blink 1s step-end infinite}
     #about .about-grid{gap:clamp(24px,5vw,72px);align-items:start}
     .profile-story{border-top:2px solid var(--accent);padding-top:22px}
     #about-bio{font:500 clamp(1.15rem,1.6vw,1.48rem)/1.53 var(--font-display);letter-spacing:-.02em;text-wrap:pretty}
@@ -1443,6 +1443,9 @@
       }
       .hero-name {
         font-size: clamp(1.9rem, 9vw, 2.5rem);
+      }
+      .typewriter-row {
+        min-height: 2.8em;
       }
       .hero-slogan {
         font-size: 1rem;
@@ -1951,6 +1954,20 @@
           tr: "Elektronik ve Haberleşme Mühendisi",
           en: "Electronics and Communication Engineer"
         },
+        rotatingTitles: {
+          tr: [
+            "Elektronik ve Haberleşme Mühendisi",
+            "4G / 5G NR / 6G Sistem Simülasyonu",
+            "SDR & Fiziksel Katman Haberleşme",
+            "Radar, Sensör Füzyonu & Gömülü Sistemler"
+          ],
+          en: [
+            "Electronics and Communication Engineer",
+            "4G / 5G NR / 6G System Simulation",
+            "SDR & Physical Layer Communications",
+            "Radar, Sensor Fusion & Embedded Systems"
+          ]
+        },
         slogan: {
           tr: "Kablosuz haberleşme ve sinyal işleme üzerine çalışıyorum. Projelerimde radyo üzerinden video iletiminden radarla hedef takibine kadar farklı uygulamalar için prototipler geliştiriyorum.",
           en: "I work on wireless communications and signal processing. My prototypes range from video transmission over software-defined radio to real-time radar tracking."
@@ -1986,7 +2003,7 @@
         {
           id: "p1",
           category: "RF",
-          image: "images/projects/teknofest-uydu.jpg",
+          image: "images/teknofest-uydu.jpg",
           title: { tr: "Güvenli uydu haberleşmesi", en: "Secure satellite communications" },
           short: { tr: "PUSAT takımıyla uydu ve yer istasyonu arasındaki veri bağlantısını korumak için bir mimari geliştirdik. TEKNOFEST 2025’te 37 takım arasında birinci olduk.", en: "With Team PUSAT, we designed a secure link between a satellite and its ground station. We placed first among 37 teams at TEKNOFEST 2025." },
           details: { tr: "PUSAT ekibiyle iki konuya odaklandık. Bağlantıya kimlerin erişebileceğini belirlemek için erişim kontrolü ve veri şifreleme yöntemlerini ele aldık. Şüpheli trafiği sınıflandırmak için Random Forest tabanlı bir tespit yaklaşımı önerdik.", en: "With Team PUSAT, we focused on two areas: access control and data encryption to protect link access, and a Random Forest-based intrusion detection approach to classify suspicious traffic." },
@@ -1996,7 +2013,7 @@
         {
           id: "p2",
           category: "RF",
-          image: "images/projects/teknofest-sdr.jpg",
+          image: "images/teknofest-sdr.jpg",
           title: { tr: "SDR ile kablosuz video iletimi", en: "Wireless video over SDR" },
           short: { tr: "D354 KOCATEPE takımıyla yazılım tanımlı radyo üzerinden 15 metreye video ilettik. TEKNOFEST 2025 finalinde dördüncü olduk.", en: "With Team D354 KOCATEPE, we transmitted video over 15 meters using software-defined radio. We placed fourth in the TEKNOFEST 2025 final." },
           details: { tr: "D354 KOCATEPE takımıyla SDR cihazları ve MATLAB/Simulink kullanarak 15 metre mesafede video mesaj iletimi gerçekleştirdik. Bağlantı senkronizasyonu, modülasyon seçimi ve jammer direnci üzerinde çalıştık; ayrıca yoğun kullanımda ısınmayı %25 azaltan, hava akışı optimize edilmiş özgün bir muhafaza tasarladık.", en: "With Team D354 KOCATEPE, we used SDR hardware and MATLAB/Simulink to transmit video messages across 15 meters. We worked on link synchronization, modulation choices, and jammer resistance, and built an airflow-optimized enclosure that reduced thermal heating by 25% under heavy load." },
@@ -2006,7 +2023,7 @@
         {
           id: "p3",
           category: "Gömülü",
-          image: "images/projects/kalman-radar.jpg",
+          image: "images/kalman-radar.jpg",
           title: { tr: "Gerçek zamanlı hedef takibi", en: "Real-time target tracking" },
           short: { tr: "Radar ve ultrasonik sensör verilerini birleştirerek hedefin hızını ve mesafesini görüntüledik. Proje, KTÜ Mezuniyet Projeleri Yarışması’nda birinci oldu.", en: "We combined radar and ultrasonic data to display target speed and distance. The project won first place in KTU’s graduation project competition." },
           details: { tr: "KTÜ Mezuniyet Projeleri Yarışması’nda birincilik ödülü aldığımız bu çalışmada, mikrodalga radar ve ultrasonik sensör ölçümlerini Kalman filtresi ve sensör füzyonu ile birleştirdim. Gürültüyü azaltıp ölçüm tutarlılığını artırdım; hız ve mesafe verilerini gerçek zamanlı 2B arayüzde görselleştirdim.", en: "For this project, which won first prize in KTU’s graduation project competition, I fused microwave radar and ultrasonic sensor measurements using a Kalman filter. This improved measurement reliability and let us visualize speed and distance in real time in 2D." },
@@ -2016,7 +2033,7 @@
         {
           id: "p4",
           category: "Anten",
-          image: "images/projects/patch-antenna.jpg",
+          image: "images/patch-antenna.jpg",
           title: { tr: "2,1 GHz mikroşerit anten", en: "2.1 GHz microstrip antenna" },
           short: { tr: "Anten boyutlarını hesaplayıp S parametrelerini inceledim ve FR-4 üzerinde bir prototip ürettim.", en: "I calculated the antenna dimensions, analyzed S-parameters, and built an FR-4 prototype." },
           details: { tr: "2,1 GHz rezonans frekansında çalışan mikroşerit yama antenin analitik boyutlandırmasını yapıp S-parametrelerini optimize ettim. Ardından FR-4 epoksi altlık üzerinde test edilebilir fiziksel prototipi ürettim.", en: "I calculated the dimensions of a microstrip patch antenna targeting 2.1 GHz and optimized its S-parameters. I then built a testable physical prototype on an FR-4 epoxy substrate." },
@@ -2026,7 +2043,7 @@
         {
           id: "p5",
           category: "RF",
-          image: "images/projects/buck-converter.jpg",
+          image: "images/buck-coverter.jpg",
           title: { tr: "DC-DC gerilim düşürücü", en: "DC-DC buck converter" },
           short: { tr: "Altium Designer’da güç ve geri besleme devrelerini tasarladım. Kart yerleşimini tamamlayıp üretim için Gerber dosyalarını hazırladım.", en: "I designed the power and feedback circuits in Altium Designer, laid out the board, and exported Gerber files for fabrication." },
           details: { tr: "Altium Designer’da MOSFET tabanlı bir DC-DC düşürücü (buck) güç dönüştürücü tasarladım. Şematik çizimi, güç katı bileşenlerini, geri besleme döngüsünü ve PCB yerleşimini düzenleyip üretime hazır Gerber dosyalarını oluşturdum.", en: "I designed a MOSFET-based DC-DC buck converter in Altium Designer. I completed the schematic, power stage, feedback loop, and PCB layout, then exported production-ready Gerber files." },
@@ -2036,7 +2053,7 @@
         {
           id: "p6",
           category: "RF",
-          image: "images/projects/fm-transmitter.jpg",
+          image: "images/fm-transmitter.jpg",
           title: { tr: "107,9 MHz FM verici", en: "107.9 MHz FM transmitter" },
           short: { tr: "Elektret mikrofondan gelen sesi radyo dalgalarıyla ileten analog bir verici tasarlayıp test ettim.", en: "I built and tested an analog transmitter that broadcasts audio from an electret microphone." },
           details: { tr: "LC rezonans devresiyle 107,9 MHz’de çalışan analog bir FM verici tasarladım. Merkez frekans kararlılığını sağlayıp fiziksel prototipi üreterek test ettim; elektret mikrofondan aldığım ses sinyalini baz devresine analog olarak iletip antene aktardım.", en: "I designed an analog FM transmitter resonating at 107.9 MHz using an LC circuit. After stabilizing the center frequency, I built and tested the prototype, feeding audio from an electret microphone directly into the base stage and out to the antenna." },
@@ -2046,7 +2063,7 @@
         {
           id: "p7",
           category: "Yazılım",
-          image: "images/projects/matlab-img.jpg",
+          image: "images/matlab-img.jpg",
           title: { tr: "36 görüntü işleme yöntemi", en: "36 image processing methods" },
           short: { tr: "Aynı görüntü üzerinde gürültü giderme, kenar algılama ve bölütleme yöntemlerinin sonuçlarını MATLAB’da karşılaştırdım.", en: "I compared denoising, edge detection, and segmentation methods on the same image in MATLAB." },
           details: { tr: "MATLAB’da aynı referans görüntü üzerinde Laplacian filtreleme, morfolojik açma/kapama/iskelet çıkarma, K-ortalamalar ve Otsu adaptif eşikleme gibi 36 farklı görüntü işleme tekniği uyguladım. Her yöntemin çıktısını sistematik parametrelerle karşılaştırıp inceledim.", en: "In MATLAB, I applied 36 digital image processing techniques—including Laplacian filtering, morphological operations, K-means clustering, and Otsu adaptive thresholding—to the same reference image and compared their outputs systematically." },
@@ -2056,7 +2073,7 @@
         {
           id: "p8",
           category: "Gömülü",
-          image: "images/projects/solar-tracker.jpg",
+          image: "images/solar-tracker.jpg",
           title: { tr: "Güneşi takip eden panel", en: "Sun-tracking solar panel" },
           short: { tr: "Arduino, ışık sensörlerinden gelen verilere göre servo motoru yönlendiriyor. Panel güneşi takip ederken batarya üzerinden telefon şarj edilebiliyor.", en: "An Arduino uses light sensor readings to steer a servo motor. The panel tracks the sun while a battery supplies power for phone charging." },
           details: { tr: "Güneş panellerinin verimini artırmak için Arduino kontrollü, güneşe göre konumlanan bir takip mekanizması kurdum. Taşıyıcı gövdede geri dönüşümlü ahşap kullandım; batarya destekli sistem gün boyu takip ve telefon şarjı imkanı sundu.", en: "To improve solar panel efficiency, I built an Arduino-controlled tracking mechanism that turns toward the sun. I made the frame from recycled wood and added battery support for daytime tracking and phone charging." },
@@ -2066,7 +2083,7 @@
         {
           id: "p9",
           category: "Gömülü",
-          image: "images/projects/sumo-robot.jpg",
+          image: "images/sumo-robot.jpg",
           title: { tr: "Otonom sumo robotu", en: "Autonomous sumo robot" },
           short: { tr: "Marmara Üniversitesi’ndeki yarışma için robotun gövde tasarımı, ağırlık dağılımı ve rakip algılama stratejisi üzerinde çalıştım.", en: "For a competition at Marmara University, I worked on chassis design, weight distribution, and opponent detection." },
           details: { tr: "Marmara Üniversitesi’nin düzenlediği Mekatronik ve İnovasyon Günleri’nde sumo robot kategorisinde yarıştım. Gövde tasarımı, mekanik ağırlık dengesi ve rakip algılama stratejisinin geliştirilmesinde aktif rol aldım.", en: "I competed in the sumo robot category at Marmara University’s Mechatronics and Innovation Days, taking an active role in chassis design, weight balance, and opponent-detection strategy." },
@@ -2080,7 +2097,7 @@
         education: [
           {
             period: "Eki. 2020 – Oca. 2026",
-            logo: "images/logos/ktu.png",
+            logo: "images/ktu.png",
             logoFallback: "KTÜ",
             title: {
               tr: "Lisans — Elektronik ve Haberleşme Mühendisliği (AGNO: 2,79/4,00)",
@@ -2094,7 +2111,7 @@
           },
           {
             period: "Eyl. 2017 – Haz. 2019",
-            logo: "images/logos/iu.png",
+            logo: "images/iu.png",
             logoFallback: "İÜ",
             title: {
               tr: "Önlisans — Elektrik Programı (AGNO: 2,72/4,00)",
@@ -2107,8 +2124,8 @@
             }
           },
           {
-            period: "2017",
-            logo: "images/logos/haydar-akin.png",
+            period: "Eyl. 2013 – Haz. 2017",
+            logo: "images/haydar-akin.png",
             logoFallback: "MTAL",
             title: {
               tr: "Anadolu Teknik Programı — Elektrik ve Elektronik Teknolojisi",
@@ -2124,7 +2141,7 @@
         experience: [
           {
             period: "Eyl. 2025 – Oca. 2026",
-            logo: "images/logos/ulak.png",
+            logo: "images/ulak.png",
             logoFallback: "ULAK",
             title: {
               tr: "AR-GE ve İnovasyon Stajyer Mühendisi",
@@ -2138,7 +2155,7 @@
           },
           {
             period: "Ağu. 2023 – Eyl. 2023",
-            logo: "images/logos/borusan.png",
+            logo: "images/borusan.png",
             logoFallback: "BRSN",
             title: {
               tr: "Elektrik Bakım ve Onarım Stajyer Mühendisi",
@@ -2152,7 +2169,7 @@
           },
           {
             period: "Tem. 2022 – Ağu. 2022",
-            logo: "images/logos/design-grup.png",
+            logo: "images/design-grup.png",
             logoFallback: "DG",
             title: {
               tr: "Saha ve Proje Stajyer Mühendisi",
@@ -2166,7 +2183,7 @@
           },
           {
             period: "2015 – 2018",
-            logo: "images/logos/arcelik.png",
+            logo: "images/arcelik.png",
             logoFallback: "STAJ",
             title: {
               tr: "Stajyer Tekniker / Teknisyen",
@@ -2182,7 +2199,7 @@
         awards: [
           {
             period: "2026",
-            logo: "images/logos/ktu.png",
+            logo: "images/ktu.png",
             logoFallback: "KTÜ",
             title: {
               tr: "Birincilik Ödülü — Mezuniyet Projeleri Yarışması",
@@ -2196,7 +2213,7 @@
           },
           {
             period: "2025",
-            logo: "images/logos/teknofest.png",
+            logo: "images/teknofest.png",
             logoFallback: "T3",
             title: {
               tr: "Türkiye 1.liği — Güvenli Uydu Haberleşmesi Yarışması",
@@ -2210,7 +2227,7 @@
           },
           {
             period: "2025",
-            logo: "images/logos/teknofest.png",
+            logo: "images/teknofest.png",
             logoFallback: "T3",
             title: {
               tr: "Türkiye 4.lüğü (Finalist) — Kablosuz Haberleşme Yarışması",
@@ -2226,7 +2243,7 @@
         certificates: [
           {
             period: "MathWorks",
-            logo: "images/logos/mathworks.png",
+            logo: "images/mathworks.png",
             logoFallback: "MW",
             title: { tr: "Wireless Communications Onramp", en: "Wireless Communications Onramp" },
             org: "MathWorks",
@@ -2237,7 +2254,7 @@
           },
           {
             period: "MathWorks",
-            logo: "images/logos/mathworks.png",
+            logo: "images/mathworks.png",
             logoFallback: "MW",
             title: { tr: "Signal Processing Onramp", en: "Signal Processing Onramp" },
             org: "MathWorks",
@@ -2248,7 +2265,7 @@
           },
           {
             period: "OİB",
-            logo: "images/logos/oib.png",
+            logo: "images/oib.png",
             logoFallback: "OİB",
             title: { tr: "Otomotiv Yaz Kampı (Automotive Summer Camp)", en: "Automotive Summer Camp" },
             org: "OİB (Uludağ Otomotiv Endüstrisi İhracatçıları Birliği)",
@@ -2259,7 +2276,7 @@
           },
           {
             period: "Sertifika",
-            logo: "images/logos/sertifika.png",
+            logo: "images/sertifika.png",
             logoFallback: "LDR",
             title: {
               tr: "Liderlik Eğitimi",
@@ -2273,7 +2290,7 @@
           },
           {
             period: "Pupilica",
-            logo: "images/logos/pupilica.png",
+            logo: "images/pupilica.png",
             logoFallback: "PUP",
             title: {
               tr: "Yapay Zeka ve Büyük Veri",
@@ -2296,8 +2313,8 @@
           { label: { tr: "MATLAB / Kod", en: "MATLAB / Code" }, value: 80 }
         ],
         domains: {
-          tr: ["4G/5G/6G", "SDR", "Radar & Sensör Füzyonu", "DSP", "RF & Anten", "PCB Tasarımı", "FPGA"],
-          en: ["4G/5G/6G", "SDR", "Radar & Sensor Fusion", "DSP", "RF & Antennas", "PCB Design", "FPGA"]
+          tr: ["4G/5G/6G", "SDR", "Radar & Sensör Füzyonu", "DSP", "RF & Anten", "Gömülü Sistemler", "Mikrodenetleyiciler & IoT", "PCB Tasarımı", "FPGA"],
+          en: ["4G/5G/6G", "SDR", "Radar & Sensor Fusion", "DSP", "RF & Antennas", "Embedded Systems", "Microcontrollers & IoT", "PCB Design", "FPGA"]
         },
         tools: ["MATLAB/Simulink", "Altium Designer", "C/C++", "Python", "Vivado", "Proteus", "LaTeX"],
         softSkills: [
@@ -2937,7 +2954,28 @@
       });
     }
 
-    function resetTypewriter() { document.getElementById("typewriter").textContent = SITE.person.title[state.lang]; }
+    let twTimer, twIdx = 0, twChar = 0, twDel = false;
+    function resetTypewriter() {
+      clearTimeout(twTimer);
+      twIdx = 0; twChar = 0; twDel = false;
+      const list = SITE.person.rotatingTitles[state.lang];
+      const el = document.getElementById("typewriter");
+      if (!el || !list || !list.length) return;
+      if (state.reducedMotion) { el.textContent = list[0]; return; }
+      const tick = () => {
+        if (state.tabHidden) { twTimer = setTimeout(tick, 400); return; }
+        const full = list[twIdx % list.length];
+        el.textContent = full.slice(0, twChar);
+        if (!twDel) {
+          if (twChar < full.length) { twChar++; twTimer = setTimeout(tick, 55); }
+          else { twDel = true; twTimer = setTimeout(tick, 1800); }
+        } else {
+          if (twChar > 0) { twChar--; twTimer = setTimeout(tick, 30); }
+          else { twDel = false; twIdx++; twTimer = setTimeout(tick, 300); }
+        }
+      };
+      tick();
+    }
 
     /* ================= MORSE CODE ON NAME HOVER ================= */
     const MORSE = { S:"...", A:".-", M:"--", E:".", T:"-", O:"---", Z:"--..", U:"..-", R:".-.", K:"-.-" };
