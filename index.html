@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="theme-color" content="#0b101a">
@@ -1673,7 +1673,7 @@
           <div class="focus-tags" id="focus-tags"></div>
 
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary" id="cta-projects">Projelerim</a>
+            <a href="#projects" class="btn btn-primary" id="cta-projects">My Projects</a>
             <a href="files/Samet_Ozturk_CV_TR.pdf" class="btn btn-secondary" id="cta-cv-tr" target="_blank" rel="noopener">CV (TR)</a>
             <a href="files/Samet_Ozturk_CV_EN.pdf" class="btn btn-secondary" id="cta-cv-en" target="_blank" rel="noopener">CV (EN)</a>
           </div>
@@ -1793,8 +1793,8 @@
           <h2 id="cv-heading">CV</h2>
         </div>
         <div class="cv-head-actions">
-          <a href="files/Samet_Ozturk_CV_TR.pdf" class="btn btn-primary btn-sm" id="cv-download-tr" target="_blank" rel="noopener">CV İndir · TR (PDF)</a>
-          <a href="files/Samet_Ozturk_CV_EN.pdf" class="btn btn-secondary btn-sm" id="cv-download-en" target="_blank" rel="noopener">CV İndir · EN (PDF)</a>
+          <a href="files/Samet_Ozturk_CV_TR.pdf" class="btn btn-secondary btn-sm" id="cv-download-tr" target="_blank" rel="noopener">Turkish CV (PDF)</a>
+          <a href="files/Samet_Ozturk_CV_EN.pdf" class="btn btn-primary btn-sm" id="cv-download-en" target="_blank" rel="noopener">English CV (PDF)</a>
         </div>
       </div>
 
@@ -1977,8 +1977,8 @@
           en: "Open to R&D & Engineering roles · Istanbul"
         },
         focusAreas: {
-          tr: ["Kablosuz Haberleşme (4G/5G/6G)", "Sayısal Sinyal İşleme (DSP)", "SDR", "RF & Anten Tasarımı", "Radar & Sensör Füzyonu", "Gömülü Sistemler", "PCB Tasarımı"],
-          en: ["Wireless Communications (4G/5G/6G)", "Digital Signal Processing (DSP)", "SDR", "RF & Antenna Design", "Radar & Sensor Fusion", "Embedded Systems", "PCB Design"]
+          tr: ["Kablosuz Haberleşme (4G/5G/6G)", "Sayısal Sinyal İşleme (DSP)", "SDR", "RF & Anten Tasarımı", "Radar & Sensör Füzyonu", "Yapay Zeka & ML", "Gömülü Sistemler", "PCB Tasarımı"],
+          en: ["Wireless Communications (4G/5G/6G)", "Digital Signal Processing (DSP)", "SDR", "RF & Antenna Design", "Radar & Sensor Fusion", "AI & Machine Learning", "Embedded Systems", "PCB Design"]
         },
         socials: [
           { id: "email", label: "E-posta", href: "mailto:sametozturk@yahoo.com" },
@@ -2028,6 +2028,16 @@
           short: { tr: "Radar ve ultrasonik sensör verilerini birleştirerek hedefin hızını ve mesafesini görüntüledik. Proje, KTÜ Mezuniyet Projeleri Yarışması’nda birinci oldu.", en: "We combined radar and ultrasonic data to display target speed and distance. The project won first place in KTU’s graduation project competition." },
           details: { tr: "KTÜ Mezuniyet Projeleri Yarışması’nda birincilik ödülü aldığımız bu çalışmada, mikrodalga radar ve ultrasonik sensör ölçümlerini Kalman filtresi ve sensör füzyonu ile birleştirdim. Gürültüyü azaltıp ölçüm tutarlılığını artırdım; hız ve mesafe verilerini gerçek zamanlı 2B arayüzde görselleştirdim.", en: "For this project, which won first prize in KTU’s graduation project competition, I fused microwave radar and ultrasonic sensor measurements using a Kalman filter. This improved measurement reliability and let us visualize speed and distance in real time in 2D." },
           tech: ["Kalman Filter", "Sensör Füzyonu", "MATLAB", "Gömülü", "Radar"],
+          links: { github: "", demo: "", report: "" }
+        },
+        {
+          id: "p10",
+          category: "Yapay Zeka",
+          image: "images/ai-csi-rs.jpg",
+          title: { tr: "Yapay zeka destekli CSI-RS simülasyonu", en: "AI-assisted CSI-RS simulation" },
+          short: { tr: "3GPP Release 18/19 uyumlu 5G/6G kanallarında derin öğrenme tabanlı CSI sıkıştırma ve geri oluşturma üzerine devam eden simülasyon çalışması.", en: "Ongoing simulation study on deep learning-based CSI compression and reconstruction for 3GPP Release 18/19 5G/6G channels." },
+          details: { tr: "3GPP TR 38.843 ve TR 38.901 standartları doğrultusunda CDL kanal modeli, 2B-DFT açısal-gecikme ön işleme ve CsiNet/CRNet benzeri oto-kodlayıcı mimarileriyle CSI-RS geri besleme sıkıştırması üzerine çalışıyorum. Python, PyTorch ve NVIDIA Sionna kullanarak farklı sıkıştırma oranlarında NMSE ve kosinüs benzerliği performansını karşılaştırıyorum.", en: "Aligned with 3GPP TR 38.843 and TR 38.901, I am building a CSI-RS feedback compression pipeline using CDL channel models, 2D-DFT angular-delay preprocessing, and CsiNet/CRNet autoencoder architectures. Using Python, PyTorch, and NVIDIA Sionna, I evaluate NMSE and cosine similarity across compression ratios." },
+          tech: ["Yapay Zeka", "5G/6G", "3GPP", "PyTorch", "NVIDIA Sionna", "CSI-RS"],
           links: { github: "", demo: "", report: "" }
         },
         {
@@ -2308,15 +2318,16 @@
           { label: { tr: "Sinyal İşleme", en: "Signal Proc." }, value: 70 },
           { label: { tr: "Radar & Sensör", en: "Radar & Sensing" }, value: 65 },
           { label: { tr: "RF & Anten", en: "RF & Antennas" }, value: 60 },
+          { label: { tr: "Yapay Zeka / ML", en: "AI / ML" }, value: 55 },
           { label: { tr: "PCB & Donanım", en: "PCB & Hardware" }, value: 65 },
           { label: { tr: "Gömülü / FPGA", en: "Embedded / FPGA" }, value: 70 },
           { label: { tr: "MATLAB / Kod", en: "MATLAB / Code" }, value: 80 }
         ],
         domains: {
-          tr: ["4G/5G/6G", "SDR", "Radar & Sensör Füzyonu", "DSP", "RF & Anten", "Gömülü Sistemler", "Mikrodenetleyiciler & IoT", "PCB Tasarımı", "FPGA"],
-          en: ["4G/5G/6G", "SDR", "Radar & Sensor Fusion", "DSP", "RF & Antennas", "Embedded Systems", "Microcontrollers & IoT", "PCB Design", "FPGA"]
+          tr: ["4G/5G/6G", "SDR", "Radar & Sensör Füzyonu", "Yapay Zeka & ML", "DSP", "RF & Anten", "Gömülü Sistemler", "Mikrodenetleyiciler & IoT", "PCB Tasarımı", "FPGA"],
+          en: ["4G/5G/6G", "SDR", "Radar & Sensor Fusion", "AI & Machine Learning", "DSP", "RF & Antennas", "Embedded Systems", "Microcontrollers & IoT", "PCB Design", "FPGA"]
         },
-        tools: ["MATLAB/Simulink", "Altium Designer", "C/C++", "Python", "Vivado", "Proteus", "LaTeX"],
+        tools: ["MATLAB/Simulink", "Altium Designer", "C/C++", "Python", "PyTorch", "NVIDIA Sionna", "Vivado", "Proteus", "LaTeX"],
         softSkills: [
           {
             title: { tr: "Takım Çalışması ve İş Birliği", en: "Teamwork & Collaboration" },
@@ -2456,7 +2467,7 @@
     const PORTRAIT_FALLBACK_SVG = `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d2233"/><stop offset="100%" stop-color="#061019"/></linearGradient></defs><rect width="100" height="100" rx="14" fill="url(#pg)"/><path d="M0 50 H100 M50 0 V100" stroke="rgba(0,229,168,0.14)" stroke-width="0.8"/><circle cx="50" cy="38" r="15" fill="none" stroke="#00e5a8" stroke-width="2"/><path d="M24 84 C24 66 36 58 50 58 C64 58 76 66 76 84" fill="none" stroke="#00e5a8" stroke-width="2"/><text x="50" y="42" text-anchor="middle" fill="#ffb000" font-family="monospace" font-size="11" font-weight="700">SO</text></svg>`;
 
     const state = {
-      lang: "tr",
+      lang: "en",
       theme: "dark",
       projFilter: "ALL",
       showAllPubs: false,
@@ -2706,7 +2717,7 @@
 
     function renderProjects() {
       const L = state.lang;
-      const cats = ["ALL", "RF", "Radar", "Gömülü", "Anten", "Yazılım", "IoT"];
+      const cats = ["ALL", "RF", "Radar", "Yapay Zeka", "Gömülü", "Anten", "Yazılım", "IoT"];
       document.getElementById("project-filters").innerHTML = cats.map(c =>
         `<button type="button" class="filter-btn ${state.projFilter === c ? "active" : ""}" data-pcat="${c}">${c === "ALL" ? UI[L].all : c}</button>`
       ).join("");
