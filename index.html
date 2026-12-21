@@ -2569,8 +2569,10 @@
       const ctaCvEn = document.getElementById("cta-cv-en");
       ctaCvTr.textContent = t.ctaCvTr;
       ctaCvTr.href = SITE.person.cvPdf.tr;
+      ctaCvTr.onclick = () => trackEvent("cv_download", { lang: "tr", location: "hero" });
       ctaCvEn.textContent = t.ctaCvEn;
       ctaCvEn.href = SITE.person.cvPdf.en;
+      ctaCvEn.onclick = () => trackEvent("cv_download", { lang: "en", location: "hero" });
       document.getElementById("status-text").textContent = SITE.person.status[L];
 
       const socHtml = SITE.person.socials.map(s =>
@@ -2670,8 +2672,10 @@
       const cvEnBtn = document.getElementById("cv-download-en");
       cvTrBtn.textContent = t.cvBtnTr;
       cvTrBtn.href = SITE.person.cvPdf.tr;
+      cvTrBtn.onclick = () => trackEvent("cv_download", { lang: "tr", location: "cv_section" });
       cvEnBtn.textContent = t.cvBtnEn;
       cvEnBtn.href = SITE.person.cvPdf.en;
+      cvEnBtn.onclick = () => trackEvent("cv_download", { lang: "en", location: "cv_section" });
       cvTrBtn.className = L === "tr" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
       cvEnBtn.className = L === "en" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
       document.getElementById("skills-heading").textContent = t.skillsH;
@@ -2756,6 +2760,7 @@
         const open = () => {
           const p = SITE.projects.find(x => x.id === card.dataset.pid);
           if (!p) return;
+          trackEvent("project_open", { project_id: p.id, category: p.category });
           openModal(p.title[L], `
             ${card.querySelector(".schematic-box img") ? `<img class="project-full" alt="${esc(p.title[L])}" src="${esc(p.image)}">` : ""}
             <p class="card-desc" style="color:var(--text);">${esc(p.details[L])}</p>
@@ -3499,6 +3504,7 @@
         tab.classList.add("active");
         tab.setAttribute("aria-selected", "true");
         state.labMode = tab.dataset.lab;
+        trackEvent("signal_lab_tab", { mode: state.labMode });
         const labBox = document.getElementById("signal-lab");
         if (labBox) labBox.dataset.mode = state.labMode;
         canvas.style.cursor = state.labMode === "mod" ? "default" : "crosshair";
@@ -3600,7 +3606,30 @@
       setTimeout(() => { resizeCanvas(); drawLabFrame(); }, 180);
     });
 
+    /* ================= GA4 ANALYTICS & EVENTS ================= */
+    const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; // Kendi GA4 Ölçüm Kimliğinizle değiştirin
+    let gaReady = false;
+    function initGA4() {
+      if (!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === "G-XXXXXXXXXX") return;
+      if (document.getElementById("ga4-script")) return;
+      const s = document.createElement("script");
+      s.id = "ga4-script";
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", GA_MEASUREMENT_ID, { anonymize_ip: true });
+      gaReady = true;
+    }
+    function trackEvent(name, params = {}) {
+      if (!gaReady || typeof window.gtag !== "function") return;
+      window.gtag("event", name, params);
+    }
+
     // Boot
+    initGA4();
     initPrefs();
     renderAll();
     updateClock();
