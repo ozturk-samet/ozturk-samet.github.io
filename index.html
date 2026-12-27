@@ -1607,19 +1607,16 @@
       .soft-skill-item { break-inside: avoid; padding: 8px 0; }
     }
 
-    /* ===== Hero Ambient Background Video (Homepage Only, Dual-Theme) ===== */
-    #home {
-      position: relative;
-      overflow: hidden;
-      border-radius: 16px;
-    }
+    /* ===== Ana sayfa arka plan videosu (tam genişlik, koyu/açık tema) ===== */
+    #home { position: relative; isolation: isolate; }
     .hero-bg-video-wrap {
       position: absolute;
-      inset: 0;
+      top: -32px; bottom: 0; left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      border-radius: inherit;
     }
     .hero-bg-video {
       position: absolute;
@@ -1628,40 +1625,41 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 0.45s ease;
-      will-change: opacity;
+      transition: opacity 0.8s ease;
     }
-    [data-theme="dark"] .hero-bg-video--dark {
-      opacity: 0.34;
-      filter: saturate(0.85) contrast(1.06) brightness(0.92);
-    }
-    [data-theme="light"] .hero-bg-video--light {
-      opacity: 0.28;
-      filter: saturate(0.85) contrast(1.02) brightness(1.04);
-    }
+    [data-theme="dark"] .hero-bg-video--dark.ready,
+    [data-theme="light"] .hero-bg-video--light.ready { opacity: 1; }
+    /* Okunabilirlik katmanı: metnin olduğu sol taraf daha koyu. Video az/çok görünsün: yüzdeleri değiştirin */
     .hero-bg-video-wrap::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--bg) 52%, transparent) 0%,
-        color-mix(in srgb, var(--bg) 70%, transparent) 68%,
-        var(--bg) 100%
-      );
+      background:
+        linear-gradient(180deg, transparent 65%, var(--bg) 100%),
+        linear-gradient(90deg,
+          color-mix(in srgb, var(--bg) 72%, transparent),
+          color-mix(in srgb, var(--bg) 38%, transparent));
     }
-    [data-theme="light"] .hero-bg-video-wrap::after {
-      background: linear-gradient(
-        180deg,
-        rgba(245, 246, 248, 0.58) 0%,
-        rgba(245, 246, 248, 0.76) 72%,
-        var(--bg) 100%
-      );
+    #home > .hero-grid { position: relative; z-index: 1; }
+    /* Video yüklenemezse hafif hareketli degrade */
+    #home.video-missing .hero-bg-video-wrap {
+      background: radial-gradient(circle at 20% 30%, var(--accent-dim), transparent 45%),
+                  radial-gradient(circle at 80% 60%, var(--amber-dim), transparent 45%);
     }
-    #home > .hero-grid {
-      position: relative;
-      z-index: 1;
+    .video-toggle {
+      position: absolute;
+      right: 0; bottom: 20px;
+      z-index: 2;
+      font: 500 0.75rem var(--font-mono);
+      color: var(--text);
+      background: color-mix(in srgb, var(--bg-card) 80%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
     }
+    .video-toggle:hover { border-color: var(--accent); }
+    #home.video-missing .video-toggle { display: none; }
     /* Home icon link in top nav */
     .nav-links a.nav-home-link {
       display: inline-flex;
@@ -1710,8 +1708,6 @@
         padding-left: 12px;
         padding-right: 12px;
       }
-      [data-theme="dark"] .hero-bg-video--dark { opacity: 0.24; }
-      [data-theme="light"] .hero-bg-video--light { opacity: 0.20; }
     }
     @media (max-width: 559px) {
       #home {
@@ -1719,12 +1715,8 @@
         padding-left: 8px;
         padding-right: 8px;
       }
-      [data-theme="dark"] .hero-bg-video--dark { opacity: 0.18; }
-      [data-theme="light"] .hero-bg-video--light { opacity: 0.15; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-bg-video-wrap { display: none !important; }
-    }
+    @media print { .hero-bg-video-wrap, .video-toggle { display: none !important; } }
   </style>
 </head>
 <body>
@@ -1774,13 +1766,10 @@
     <!-- HERO + SIGNAL LAB -->
     <section id="home" aria-labelledby="hero-name">
       <div class="hero-bg-video-wrap" aria-hidden="true">
-        <video class="hero-bg-video hero-bg-video--dark" id="hero-video-dark" autoplay loop muted playsinline preload="metadata">
-          <source src="images/Alan_Koyu.mp4" type="video/mp4">
-        </video>
-        <video class="hero-bg-video hero-bg-video--light" id="hero-video-light" autoplay loop muted playsinline preload="metadata">
-          <source src="images/Alan_Acik.mp4" type="video/mp4">
-        </video>
+        <video class="hero-bg-video hero-bg-video--dark" id="hero-video-dark" data-src="images/Alan_Koyu.mp4" loop muted playsinline preload="none"></video>
+        <video class="hero-bg-video hero-bg-video--light" id="hero-video-light" data-src="images/Alan_Acik.mp4" loop muted playsinline preload="none"></video>
       </div>
+      <button type="button" class="video-toggle" id="video-toggle"></button>
       <div class="hero-grid">
         <div>
           <div class="hero-top">
@@ -2628,20 +2617,46 @@
       syncHeroVideos();
       try { drawLabFrame(); } catch (e) {}
     }
+    function heroVideoWanted() {
+      const pref = storageGet("so_video");
+      if (pref) return pref === "play";
+      return !state.reducedMotion && !(navigator.connection && navigator.connection.saveData);
+    }
     function syncHeroVideos() {
       const vd = document.getElementById("hero-video-dark");
       const vl = document.getElementById("hero-video-light");
       if (!vd || !vl) return;
-      if (state.reducedMotion) {
-        vd.pause(); vl.pause();
-        return;
-      }
       const isDark = state.theme === "dark";
       const active = isDark ? vd : vl;
-      const idle = isDark ? vl : vd;
-      idle.pause();
-      const p = active.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
+      (isDark ? vl : vd).pause();
+      const home = document.getElementById("home");
+      home.classList.toggle("video-missing", active.dataset.failed === "1");
+
+      if (!active.getAttribute("src")) {
+        active.muted = true;
+        active.addEventListener("loadeddata", () => active.classList.add("ready"), { once: true });
+        active.addEventListener("error", () => {
+          active.dataset.failed = "1";
+          console.warn("Arka plan videosu açılamadı: " + active.dataset.src + " (dosya adı, klasör veya H.264 kodlaması kontrol edin)");
+          if (location.protocol === "file:") showToast("Video açılamadı: " + active.dataset.src);
+          syncHeroVideos();
+        }, { once: true });
+        active.preload = "auto";
+        active.src = active.dataset.src;
+      }
+
+      const play = heroVideoWanted() && !document.hidden && state.heroVisible !== false;
+      if (play) {
+        const p = active.play();
+        if (p) p.catch(() => {});
+      } else active.pause();
+      updateVideoButton();
+    }
+    function updateVideoButton() {
+      const btn = document.getElementById("video-toggle");
+      const on = heroVideoWanted();
+      const tr = state.lang === "tr";
+      btn.textContent = on ? (tr ? "❚❚ Videoyu durdur" : "❚❚ Pause video") : (tr ? "▶ Videoyu oynat" : "▶ Play video");
     }
 
     let toastTimer;
@@ -3524,7 +3539,7 @@
 
     let rafId = null;
     function labLoop() {
-      if (!state.tabHidden) {
+      if (!state.tabHidden && state.heroVisible !== false) {
         if (!state.reducedMotion) lab.phase += 0.06;
         drawLabFrame();
       }
@@ -3601,6 +3616,11 @@
     }
 
     /* ================= EASTER EGG (KONAMI / 5 LOGO CLICKS) ================= */
+    let eggTimer;
+    function closeEgg() {
+      clearInterval(eggTimer);
+      document.getElementById("egg-overlay").classList.remove("open");
+    }
     function triggerEasterEgg() {
       const ov = document.getElementById("egg-overlay");
       const pre = document.getElementById("egg-ascii");
@@ -3611,9 +3631,9 @@
       let f = 0;
       pre.textContent = frames[0];
       ov.classList.add("open");
-      const iv = setInterval(() => { f = (f + 1) % frames.length; pre.textContent = frames[f]; }, 450);
-      const stop = () => { clearInterval(iv); ov.classList.remove("open"); };
-      document.getElementById("egg-close").onclick = stop;
+      clearInterval(eggTimer);
+      eggTimer = setInterval(() => { f = (f + 1) % frames.length; pre.textContent = frames[f]; }, 450);
+      document.getElementById("egg-close").onclick = closeEgg;
     }
 
     /* ================= CONTROLS & EVENTS ================= */
@@ -3621,6 +3641,7 @@
       state.lang = state.lang === "tr" ? "en" : "tr";
       storageSet("so_lang", state.lang);
       renderAll();
+      updateVideoButton();
     }
     function toggleTheme() {
       state.theme = state.theme === "dark" ? "light" : "dark";
@@ -3635,6 +3656,15 @@
       btn.setAttribute("aria-expanded", String(open));
     }
 
+    document.getElementById("video-toggle").addEventListener("click", () => {
+      storageSet("so_video", heroVideoWanted() ? "pause" : "play");
+      syncHeroVideos();
+    });
+    // Ana sayfa ekranda değilken videoyu ve osiloskobu durdur (pil/CPU tasarrufu)
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => { state.heroVisible = entry.isIntersecting; syncHeroVideos(); })
+        .observe(document.getElementById("home"));
+    }
     document.getElementById("lang-btn").addEventListener("click", toggleLang);
     document.getElementById("theme-btn").addEventListener("click", toggleTheme);
     document.getElementById("menu-btn").addEventListener("click", () => toggleMobileMenu());
@@ -3673,7 +3703,7 @@
       const subj = document.getElementById("f-subject").value.trim();
       const msg = document.getElementById("f-msg").value.trim();
       const body = `${msg}\n\n— ${name}`;
-      window.location.href = `mailto:${encodeURIComponent(SITE.person.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:${SITE.person.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
     });
 
     let logoClicks = 0, logoTimer;
@@ -3689,7 +3719,11 @@
     let kPos = 0;
     document.addEventListener("keydown", e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); return; }
-      if (e.key === "Escape") { closeModal(); closeCmd(); toggleMobileMenu(false); document.getElementById("egg-overlay").classList.remove("open"); }
+      if (e.key === "Escape") {
+        if (document.getElementById("modal-backdrop").classList.contains("open")) closeModal();
+        if (document.getElementById("cmd-backdrop").classList.contains("open")) closeCmd();
+        toggleMobileMenu(false); closeEgg();
+      }
       if (document.getElementById("modal-backdrop").classList.contains("open")) trapFocus(document.getElementById("modal-dialog"), e);
       if (document.getElementById("cmd-backdrop").classList.contains("open")) {
         if (e.key === "ArrowDown") { e.preventDefault(); cmdSel = (cmdSel + 1) % Math.max(1, cmdFiltered.length); renderCmdList(); }
@@ -3742,7 +3776,7 @@
     }
     setInterval(updateClock, 1000);
 
-    document.addEventListener("visibilitychange", () => { state.tabHidden = document.hidden; if (!state.tabHidden) syncHeroVideos(); });
+    document.addEventListener("visibilitychange", () => { state.tabHidden = document.hidden; syncHeroVideos(); });
     document.addEventListener("click", e => {
       const m = document.getElementById("mobile-menu");
       if (m && m.classList.contains("open") && !m.contains(e.target) && !e.target.closest(".site-header")) {
