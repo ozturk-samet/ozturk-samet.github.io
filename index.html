@@ -2117,38 +2117,8 @@
         ]
       },
       projects: [
-        {
+{
           id: "p1",
-          category: "RF",
-          image: "images/teknofest-uydu.jpg",
-          title: { tr: "Güvenli uydu haberleşmesi", en: "Secure satellite communications" },
-          short: { tr: "PUSAT takımıyla uydu ve yer istasyonu arasındaki veri bağlantısını korumak için bir mimari geliştirdik. TEKNOFEST 2025’te 37 takım arasında birinci olduk.", en: "With Team PUSAT, we designed a secure link between a satellite and its ground station. We placed first among 37 teams at TEKNOFEST 2025." },
-          details: { tr: "PUSAT ekibiyle iki konuya odaklandık. Bağlantıya kimlerin erişebileceğini belirlemek için erişim kontrolü ve veri şifreleme yöntemlerini ele aldık. Şüpheli trafiği sınıflandırmak için Random Forest tabanlı bir tespit yaklaşımı önerdik.", en: "With Team PUSAT, we focused on two areas: access control and data encryption to protect link access, and a Random Forest-based intrusion detection approach to classify suspicious traffic." },
-          tech: ["Uydu Haberleşmesi", "RF", "IDS/IPS", "Random Forest", "Kriptografi"],
-          links: { github: "", demo: "", report: "" }
-        },
-        {
-          id: "p2",
-          category: "RF",
-          image: "images/teknofest-sdr.jpg",
-          title: { tr: "SDR ile kablosuz video iletimi", en: "Wireless video over SDR" },
-          short: { tr: "D354 KOCATEPE takımıyla yazılım tanımlı radyo üzerinden 15 metreye video ilettik. TEKNOFEST 2025 finalinde dördüncü olduk.", en: "With Team D354 KOCATEPE, we transmitted video over 15 meters using software-defined radio. We placed fourth in the TEKNOFEST 2025 final." },
-          details: { tr: "D354 KOCATEPE takımıyla SDR cihazları ve MATLAB/Simulink kullanarak 15 metre mesafede video mesaj iletimi gerçekleştirdik. Bağlantı senkronizasyonu, modülasyon seçimi ve jammer direnci üzerinde çalıştık; ayrıca yoğun kullanımda ısınmayı %25 azaltan, hava akışı optimize edilmiş özgün bir muhafaza tasarladık.", en: "With Team D354 KOCATEPE, we used SDR hardware and MATLAB/Simulink to transmit video messages across 15 meters. We worked on link synchronization, modulation choices, and jammer resistance, and built an airflow-optimized enclosure that reduced thermal heating by 25% under heavy load." },
-          tech: ["SDR", "MATLAB/Simulink", "RF", "Anti-Jamming", "Spektrum Analizi"],
-          links: { github: "", demo: "", report: "" }
-        },
-        {
-          id: "p3",
-          category: "Gömülü",
-          image: "images/kalman-radar.jpg",
-          title: { tr: "Gerçek zamanlı hedef takibi", en: "Real-time target tracking" },
-          short: { tr: "Radar ve ultrasonik sensör verilerini birleştirerek hedefin hızını ve mesafesini görüntüledik. Proje, KTÜ Mezuniyet Projeleri Yarışması’nda birinci oldu.", en: "We combined radar and ultrasonic data to display target speed and distance. The project won first place in KTU’s graduation project competition." },
-          details: { tr: "KTÜ Mezuniyet Projeleri Yarışması’nda birincilik ödülü aldığımız bu çalışmada, mikrodalga radar ve ultrasonik sensör ölçümlerini Kalman filtresi ve sensör füzyonu ile birleştirdim. Gürültüyü azaltıp ölçüm tutarlılığını artırdım; hız ve mesafe verilerini gerçek zamanlı 2B arayüzde görselleştirdim.", en: "For this project, which won first prize in KTU’s graduation project competition, I fused microwave radar and ultrasonic sensor measurements using a Kalman filter. This improved measurement reliability and let us visualize speed and distance in real time in 2D." },
-          tech: ["Kalman Filter", "Sensör Füzyonu", "MATLAB", "Gömülü", "Radar"],
-          links: { github: "", demo: "", report: "" }
-        },
-        {
-          id: "p10",
           category: "Yapay Zeka",
           image: "images/ai-csi-rs.jpg",
           title: { tr: "Yapay zeka destekli CSI-RS simülasyonu", en: "AI-assisted CSI-RS simulation" },
@@ -2158,7 +2128,38 @@
           links: { github: "", demo: "", report: "" }
         },
         {
+          id: "p2",
+          category: "RF",
+          image: "images/teknofest-uydu.jpg",
+          title: { tr: "Güvenli uydu haberleşmesi", en: "Secure satellite communications" },
+          short: { tr: "PUSAT takımıyla uydu ve yer istasyonu arasındaki veri bağlantısını korumak için bir mimari geliştirdik. TEKNOFEST 2025’te 37 takım arasında birinci olduk.", en: "With Team PUSAT, we designed a secure link between a satellite and its ground station. We placed first among 37 teams at TEKNOFEST 2025." },
+          details: { tr: "PUSAT ekibiyle iki konuya odaklandık. Bağlantıya kimlerin erişebileceğini belirlemek için erişim kontrolü ve veri şifreleme yöntemlerini ele aldık. Şüpheli trafiği sınıflandırmak için Random Forest tabanlı bir tespit yaklaşımı önerdik.", en: "With Team PUSAT, we focused on two areas: access control and data encryption to protect link access, and a Random Forest-based intrusion detection approach to classify suspicious traffic." },
+          tech: ["Uydu Haberleşmesi", "RF", "IDS/IPS", "Random Forest", "Kriptografi"],
+          links: { github: "", demo: "", report: "" }
+        },
+        {
+          id: "p3",
+          category: "RF",
+          image: "images/teknofest-sdr.jpg",
+          title: { tr: "SDR ile kablosuz video iletimi", en: "Wireless video over SDR" },
+          short: { tr: "D354 KOCATEPE takımıyla yazılım tanımlı radyo üzerinden 15 metreye video ilettik. TEKNOFEST 2025 finalinde dördüncü olduk.", en: "With Team D354 KOCATEPE, we transmitted video over 15 meters using software-defined radio. We placed fourth in the TEKNOFEST 2025 final." },
+          details: { tr: "D354 KOCATEPE takımıyla SDR cihazları ve MATLAB/Simulink kullanarak 15 metre mesafede video mesaj iletimi gerçekleştirdik. Bağlantı senkronizasyonu, modülasyon seçimi ve jammer direnci üzerinde çalıştık; ayrıca yoğun kullanımda ısınmayı %25 azaltan, hava akışı optimize edilmiş özgün bir muhafaza tasarladık.", en: "With Team D354 KOCATEPE, we used SDR hardware and MATLAB/Simulink to transmit video messages across 15 meters. We worked on link synchronization, modulation choices, and jammer resistance, and built an airflow-optimized enclosure that reduced thermal heating by 25% under heavy load." },
+          tech: ["SDR", "MATLAB/Simulink", "RF", "Anti-Jamming", "Spektrum Analizi"],
+          links: { github: "", demo: "", report: "" }
+        },
+        {
           id: "p4",
+          category: "Gömülü",
+          image: "images/kalman-radar.jpg",
+          title: { tr: "Gerçek zamanlı hedef takibi", en: "Real-time target tracking" },
+          short: { tr: "Radar ve ultrasonik sensör verilerini birleştirerek hedefin hızını ve mesafesini görüntüledik. Proje, KTÜ Mezuniyet Projeleri Yarışması’nda birinci oldu.", en: "We combined radar and ultrasonic data to display target speed and distance. The project won first place in KTU’s graduation project competition." },
+          details: { tr: "KTÜ Mezuniyet Projeleri Yarışması’nda birincilik ödülü aldığımız bu çalışmada, mikrodalga radar ve ultrasonik sensör ölçümlerini Kalman filtresi ve sensör füzyonu ile birleştirdim. Gürültüyü azaltıp ölçüm tutarlılığını artırdım; hız ve mesafe verilerini gerçek zamanlı 2B arayüzde görselleştirdim.", en: "For this project, which won first prize in KTU’s graduation project competition, I fused microwave radar and ultrasonic sensor measurements using a Kalman filter. This improved measurement reliability and let us visualize speed and distance in real time in 2D." },
+          tech: ["Kalman Filter", "Sensör Füzyonu", "MATLAB", "Gömülü", "Radar"],
+          links: { github: "", demo: "", report: "" }
+        },
+        
+        {
+          id: "p5",
           category: "Anten",
           image: "images/patch-antenna.jpg",
           title: { tr: "2,1 GHz mikroşerit anten", en: "2.1 GHz microstrip antenna" },
@@ -2168,7 +2169,7 @@
           links: { github: "", demo: "", report: "" }
         },
         {
-          id: "p5",
+          id: "p6",
           category: "RF",
           image: "images/buck-coverter.jpg",
           title: { tr: "DC-DC gerilim düşürücü", en: "DC-DC buck converter" },
@@ -2178,7 +2179,7 @@
           links: { github: "", demo: "", report: "" }
         },
         {
-          id: "p6",
+          id: "p7",
           category: "RF",
           image: "images/fm-transmitter.jpg",
           title: { tr: "107,9 MHz FM verici", en: "107.9 MHz FM transmitter" },
@@ -2188,7 +2189,7 @@
           links: { github: "", demo: "", report: "" }
         },
         {
-          id: "p7",
+          id: "p8",
           category: "Yazılım",
           image: "images/matlab-img.jpg",
           title: { tr: "36 görüntü işleme yöntemi", en: "36 image processing methods" },
@@ -2198,7 +2199,7 @@
           links: { github: "", demo: "", report: "" }
         },
         {
-          id: "p8",
+          id: "p9",
           category: "Gömülü",
           image: "images/solar-tracker.jpg",
           title: { tr: "Güneşi takip eden panel", en: "Sun-tracking solar panel" },
@@ -2208,7 +2209,7 @@
           links: { github: "", demo: "", report: "" }
         },
         {
-          id: "p9",
+          id: "p10",
           category: "Gömülü",
           image: "images/sumo-robot.jpg",
           title: { tr: "Otonom sumo robotu", en: "Autonomous sumo robot" },
@@ -2227,8 +2228,8 @@
             logo: "images/ktu.png",
             logoFallback: "KTÜ",
             title: {
-              tr: "Lisans — Elektronik ve Haberleşme Mühendisliği (AGNO: 2,79/4,00)",
-              en: "B.Sc. — Electronics and Communication Engineering (GPA: 2.79/4.00)"
+              tr: "Lisans — Elektronik ve Haberleşme Mühendisliği",
+              en: "B.Sc. — Electronics and Communication Engineering"
             },
             org: "Karadeniz Teknik Üniversitesi — Of Teknoloji Fakültesi, Trabzon",
             desc: {
@@ -2241,8 +2242,8 @@
             logo: "images/iu.png",
             logoFallback: "İÜ",
             title: {
-              tr: "Önlisans — Elektrik Programı (AGNO: 2,72/4,00)",
-              en: "Associate Degree — Electricity Program (GPA: 2.72/4.00)"
+              tr: "Önlisans — Elektrik Programı",
+              en: "Associate Degree — Electricity Program"
             },
             org: "İstanbul Üniversitesi — Teknik Bilimler MYO, İstanbul",
             desc: {
